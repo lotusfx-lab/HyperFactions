@@ -24,11 +24,11 @@ tasks.shadowJar {
     mergeServiceFiles()
 
     // Keep our libraries private so they cannot clash with other plugins.
-    relocate("net.kyori", "dev.hyperfactions.libs.kyori")
-    relocate("com.github.benmanes.caffeine", "dev.hyperfactions.libs.caffeine")
-    relocate("com.zaxxer.hikari", "dev.hyperfactions.libs.hikari")
-    relocate("org.yaml.snakeyaml", "dev.hyperfactions.libs.snakeyaml")
-    relocate("com.google.gson", "dev.hyperfactions.libs.gson")
+    relocate("net.kyori", "me.lotusfx.hyperfactions.libs.kyori")
+    relocate("com.github.benmanes.caffeine", "me.lotusfx.hyperfactions.libs.caffeine")
+    relocate("com.zaxxer.hikari", "me.lotusfx.hyperfactions.libs.hikari")
+    relocate("org.yaml.snakeyaml", "me.lotusfx.hyperfactions.libs.snakeyaml")
+    relocate("com.google.gson", "me.lotusfx.hyperfactions.libs.gson")
 
     // JDBC drivers stay at their real coordinates: native extraction and
     // DriverManager service lookup are safer that way.
