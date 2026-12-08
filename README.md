@@ -1,8 +1,6 @@
 # HyperFactions
 
 **A universal Factions plugin for Minecraft servers.**  
-Single ~600 KB drop-in JAR for Bukkit / Spigot / Paper / Purpur / Folia / Glowstone and Fabric.  
-Runtime dependencies are downloaded automatically at server start.
 
 [![Release](https://img.shields.io/github/v/tag/lotusfx-lab/HyperFactions?include_prereleases&sort=semver&label=release)](https://github.com/lotusfx-lab/HyperFactions/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
