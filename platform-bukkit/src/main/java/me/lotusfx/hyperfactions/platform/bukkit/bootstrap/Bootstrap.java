@@ -40,10 +40,48 @@ public class Bootstrap extends JavaPlugin {
                     true,
                     getClassLoader());
             real.getMethod("enable", JavaPlugin.class).invoke(null, this);
+
+            // Register simple admin command for reload + update checks
+            registerBootstrapCommands();
         } catch (Exception e) {
             getLogger().severe("Failed to start HyperFactions after bootstrapping: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    private void registerBootstrapCommands() {
+        org.bukkit.command.PluginCommand command = getCommand("hyperfactions");
+        if (command == null) return;
+        final Bootstrap self = this;
+        command.setExecutor(new org.bukkit.command.CommandExecutor() {
+            @Override
+            public boolean onCommand(org.bukkit.command.CommandSender sender,
+                                     org.bukkit.command.Command cmd,
+                                     String label, String[] args) {
+                if (args.length >= 1 && args[0].equalsIgnoreCase("reload")) {
+                    if (!sender.hasPermission("hyperfactions.reload") && !sender.isOp()) {
+                        sender.sendMessage("§cNo permission.");
+                        return true;
+                    }
+                    try {
+                        Class<?> real = Class.forName(
+                                "me.lotusfx.hyperfactions.platform.bukkit.HyperFactionsBukkitPlugin",
+                                true, getClassLoader());
+                        real.getMethod("reload", JavaPlugin.class).invoke(null, self);
+                        sender.sendMessage("§aHyperFactions reloaded. Config update checks run.");
+                    } catch (Exception e) {
+                        sender.sendMessage("§cReload failed: " + e.getMessage());
+                    }
+                    return true;
+                }
+                if (args.length >= 1 && args[0].equalsIgnoreCase("version")) {
+                    sender.sendMessage("§6HyperFactions v" + getDescription().getVersion());
+                    return true;
+                }
+                sender.sendMessage("§6HyperFactions v" + getDescription().getVersion() + " §7- try /hyperfactions reload");
+                return true;
+            }
+        });
     }
 
     @Override

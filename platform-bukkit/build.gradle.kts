@@ -18,7 +18,7 @@ dependencies {
 }
 
 tasks.shadowJar {
-    archiveBaseName.set("HyperFactions-Bukkit")
+    archiveBaseName.set("HyperFactions")
     archiveClassifier.set("")
     archiveVersion.set("1.0.0")
     mergeServiceFiles()

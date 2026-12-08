@@ -23,11 +23,15 @@ permissions:
       hyperfactions.economy: true
       hyperfactions.war: true
       hyperfactions.quests: true
+      hyperfactions.reload: true
   hyperfactions.factions:
     description: Basic faction commands
     default: true
   hyperfactions.admin:
     description: Admin commands
+    default: op
+  hyperfactions.reload:
+    description: Reload HyperFactions configuration
     default: op
   hyperfactions.claim:
     description: Claim chunks

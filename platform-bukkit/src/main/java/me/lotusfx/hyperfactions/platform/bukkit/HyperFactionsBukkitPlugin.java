@@ -1,5 +1,7 @@
 package me.lotusfx.hyperfactions.platform.bukkit;
 
+import me.lotusfx.hyperfactions.core.update.UpdateChecker;
+
 import me.lotusfx.hyperfactions.api.platform.Platform;
 import me.lotusfx.hyperfactions.api.storage.Storage;
 import me.lotusfx.hyperfactions.api.storage.StorageType;
@@ -25,12 +27,38 @@ public class HyperFactionsBukkitPlugin {
     public static void enable(JavaPlugin plugin) {
         instance = plugin;
 
-        plugin.getLogger().info("HyperFactions v1.0.0 starting on "
+        plugin.getLogger().info("HyperFactions v" + plugin.getDescription().getVersion() + " starting on "
                 + plugin.getServer().getName() + " " + plugin.getServer().getVersion());
 
         // Save default config (including database section)
         plugin.saveDefaultConfig();
         plugin.reloadConfig();
+
+        // ---- Config update checking / migration ----
+        try {
+            boolean checkConfig = plugin.getConfig().getBoolean("update-checker.check-config-updates", true);
+            boolean autoUpdateConfig = plugin.getConfig().getBoolean("update-checker.auto-update-config", false);
+            if (checkConfig) {
+                java.io.File configFile = new java.io.File(plugin.getDataFolder(), "config.yml");
+                java.io.InputStream shipped = plugin.getResource("config.yml");
+                if (shipped != null && configFile.exists()) {
+                    ConfigUpdateChecker.check(configFile, shipped, plugin.getLogger(), autoUpdateConfig);
+                    try { shipped.close(); } catch (Exception ignored) {}
+                    plugin.reloadConfig();
+                }
+            }
+        } catch (Exception e) {
+            plugin.getLogger().warning("Config update check failed: " + e.getMessage());
+        }
+
+        // ---- Plugin update checker (GitHub Releases) ----
+        try {
+            if (plugin.getConfig().getBoolean("update-checker.enabled", false)) {
+                schedulePluginUpdateCheck(plugin);
+            }
+        } catch (Exception e) {
+            plugin.getLogger().warning("Update check failed to start: " + e.getMessage());
+        }
 
         // Initialize platform
         platform = new BukkitPlatform(plugin);
@@ -68,6 +96,123 @@ public class HyperFactionsBukkitPlugin {
 
     public static Storage getStorage() {
         return storage;
+    }
+
+    // ------------------------------------------------------------------
+    // Reload
+    // ------------------------------------------------------------------
+
+    /**
+     * Reload config + re-run config-version checks/migration.
+     * Also re-checks for plugin updates if update-checker.enabled.
+     */
+    public static void reload(JavaPlugin plugin) {
+        if (plugin == null) return;
+
+        plugin.reloadConfig();
+
+        // Config update checking / migration
+        try {
+            boolean checkConfig = plugin.getConfig().getBoolean("update-checker.check-config-updates", true);
+            boolean autoUpdateConfig = plugin.getConfig().getBoolean("update-checker.auto-update-config", false);
+            if (checkConfig) {
+                java.io.File configFile = new java.io.File(plugin.getDataFolder(), "config.yml");
+                java.io.InputStream shipped = plugin.getResource("config.yml");
+                if (shipped != null && configFile.exists()) {
+                    ConfigUpdateChecker.check(configFile, shipped, plugin.getLogger(), autoUpdateConfig);
+                    try { shipped.close(); } catch (Exception ignored) {}
+                    plugin.reloadConfig();
+                }
+            }
+        } catch (Exception e) {
+            plugin.getLogger().warning("Config update check on reload failed: " + e.getMessage());
+        }
+
+        // Re-check for plugin updates if enabled (one-shot for this reload)
+        try {
+            if (plugin.getConfig().getBoolean("update-checker.enabled", false)) {
+                // schedule a one-shot re-check; repeating schedule (if any) keeps running
+                final JavaPlugin p = plugin;
+                final String repo = p.getConfig().getString("update-checker.repo", "lotusfx-lab/HyperFactions");
+                final String currentVersion = p.getDescription().getVersion();
+                p.getServer().getScheduler().runTaskAsynchronously(p, new Runnable() {
+                    @Override
+                    public void run() {
+                        UpdateChecker.Result result = UpdateChecker.check(repo, currentVersion);
+                        if (result.available) {
+                            p.getLogger().warning("A new HyperFactions version is available! v"
+                                    + result.latestVersion + (result.url == null || result.url.isEmpty()
+                                    ? "" : " - " + result.url));
+                        }
+                    }
+                });
+            }
+        } catch (Exception e) {
+            plugin.getLogger().warning("Update check on reload failed: " + e.getMessage());
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Update checker
+    // ------------------------------------------------------------------
+
+    private static void schedulePluginUpdateCheck(final JavaPlugin plugin) {
+        final String repo = plugin.getConfig().getString("update-checker.repo", "lotusfx-lab/HyperFactions");
+        final boolean notifyAdmins = plugin.getConfig().getBoolean("update-checker.notify-admins", true);
+        final String currentVersion = plugin.getDescription().getVersion();
+
+        Runnable check = new Runnable() {
+            @Override
+            public void run() {
+                UpdateChecker.Result result = UpdateChecker.check(repo, currentVersion);
+                if (result.error != null && !result.error.isEmpty()) {
+                    plugin.getLogger().fine("Update check failed: " + result.error);
+                    return;
+                }
+                if (result.available) {
+                    String msg = "A new HyperFactions version is available! Current: v"
+                            + result.currentVersion + "  Latest: v" + result.latestVersion;
+                    String url = result.url == null ? "" : result.url;
+                    plugin.getLogger().warning(msg + (url.isEmpty() ? "" : " - " + url));
+                    plugin.getLogger().warning("Download: " + (url.isEmpty()
+                            ? "https://github.com/" + repo + "/releases/latest" : url));
+
+                    if (notifyAdmins) {
+                        final String notice = "§6[HyperFactions] §eA new version is available! §fv"
+                                + result.latestVersion + " §7(currently on v" + result.currentVersion + ")"
+                                + (url.isEmpty() ? "" : " - " + url);
+                        Runnable notify = new Runnable() {
+                            @Override
+                            public void run() {
+                                for (org.bukkit.entity.Player p : plugin.getServer().getOnlinePlayers()) {
+                                    if (p.isOp() || p.hasPermission("hyperfactions.admin")) {
+                                        p.sendMessage(notice);
+                                    }
+                                }
+                            }
+                        };
+                        try {
+                            plugin.getServer().getScheduler().runTask(plugin, notify);
+                        } catch (Exception ignored) {
+                        }
+                    }
+                } else {
+                    plugin.getLogger().info("HyperFactions is up to date.");
+                }
+            }
+        };
+
+        long checkIntervalHours = Math.max(1L, plugin.getConfig().getLong("update-checker.check-interval-hours", 24L));
+        long periodTicks = checkIntervalHours * 20L * 60L * 60L; // hours -> ticks
+
+        try {
+            // First check immediately at startup; then re-check every check-interval-hours.
+            plugin.getServer().getScheduler().runTaskTimerAsynchronously(plugin, check, 0L, periodTicks);
+        } catch (Exception e) {
+            // Fall back to one-shot if repeating can't be scheduled
+            try { plugin.getServer().getScheduler().runTaskAsynchronously(plugin, check); } catch (Exception ignored) {}
+            plugin.getLogger().fine("Repeating update check unavailable: " + e.getMessage());
+        }
     }
 
     // ------------------------------------------------------------------

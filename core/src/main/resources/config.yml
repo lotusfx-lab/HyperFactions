@@ -1,4 +1,11 @@
 # ============================================================
+# CONFIG VERSION
+# ============================================================
+# HyperFactions uses this number to check for shipped config updates.
+# On server start, new keys added by plugin updates can be detected/merged.
+config-version: 1
+
+# ============================================================
 # DATABASE CONFIGURATION
 # ============================================================
 # Server owners choose which database backend HyperFactions uses.
@@ -22,6 +29,29 @@ bootstrap:
   download-dependencies: true
   # Automatically download optional Bukkit plugins (Vault, PlaceholderAPI) if not installed.
   download-optional-plugins: true
+
+# ============================================================
+# UPDATE CHECKER
+# ============================================================
+update-checker:
+  # Check GitHub Releases for a newer HyperFactions version.
+  enabled: false
+
+  # GitHub repository (owner/repo) to check.
+  repo: lotusfx-lab/HyperFactions
+
+  # Send an in-game notice to server admins when an update is found.
+  notify-admins: true
+
+  # Hours between checks (checks run once at server start when enabled).
+  check-interval-hours: 24
+
+  # Check shipped defaults for newly added config keys (even when release check is off).
+  check-config-updates: true
+
+  # Backup + merge newly added keys into config.yml automatically.
+  # Existing server-owner values are never overwritten. A backup is created first.
+  auto-update-config: false
 
 database:
   # Database type: sqlite | mysql | mariadb | postgresql | h2
