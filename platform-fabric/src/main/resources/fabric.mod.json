@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "hyperfactions",
+  "version": "1.0.0",
+  "name": "HyperFactions",
+  "description": "HyperFactions - Universal factions plugin",
+  "authors": ["lotusfx-lab"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "me.lotusfx.hyperfactions.platform.fabric.HyperFactionsFabricMod"
+    ]
+  }
+}

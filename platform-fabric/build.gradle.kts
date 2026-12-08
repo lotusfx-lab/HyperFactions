@@ -35,6 +35,7 @@ dependencies {
     // Supported formats: 0.34.0+1.16.5, 0.35.0+1.20.1, 0.100.0+1.21, 0.169.0+26.3
     // NOTE: The + sign is part of the version string; Gradle may interpret it as a range.
     compileOnly("net.fabricmc.fabric-api:fabric-api:0.100.0+1.21")
+    compileOnly("net.fabricmc:fabric-loader:0.14.21")
 
     testImplementation(libs.junit.modern)
 }
@@ -42,7 +43,7 @@ dependencies {
 tasks.shadowJar {
     archiveBaseName.set("HyperFactions-Fabric")
     archiveClassifier.set("")
-    archiveVersion.set(project.version.toString())
+    archiveVersion.set("1.0.0")
     mergeServiceFiles()
 
     // Keep our libraries private so they cannot clash with other plugins.

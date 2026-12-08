@@ -20,7 +20,7 @@ dependencies {
 tasks.shadowJar {
     archiveBaseName.set("HyperFactions-Bukkit")
     archiveClassifier.set("")
-    archiveVersion.set(project.version.toString())
+    archiveVersion.set("1.0.0")
     mergeServiceFiles()
 
     // Keep our libraries private so they cannot clash with other plugins.

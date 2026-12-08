@@ -1,0 +1,46 @@
+name: HyperFactions
+version: 1.0.0
+main: me.lotusfx.hyperfactions.platform.bukkit.HyperFactionsBukkitPlugin
+api-version: 1.13
+description: HyperFactions - Universal factions plugin
+author: lotusfx-lab
+website: https://github.com/lotusfx-lab/HyperFactions
+commands:
+  factions:
+    description: HyperFactions main command
+    aliases: [f, hf, faction]
+  hyperfactions:
+    description: HyperFactions command
+permissions:
+  hyperfactions.*:
+    description: Full access
+    default: op
+    children:
+      hyperfactions.factions: true
+      hyperfactions.admin: true
+      hyperfactions.claim: true
+      hyperfactions.home: true
+      hyperfactions.economy: true
+      hyperfactions.war: true
+      hyperfactions.quests: true
+  hyperfactions.factions:
+    description: Basic faction commands
+    default: true
+  hyperfactions.admin:
+    description: Admin commands
+    default: op
+  hyperfactions.claim:
+    description: Claim chunks
+    default: true
+  hyperfactions.home:
+    description: Faction home
+    default: true
+  hyperfactions.economy:
+    description: Economy commands
+    default: true
+  hyperfactions.war:
+    description: War commands
+    default: true
+  hyperfactions.quests:
+    description: Quest commands
+    default: true
