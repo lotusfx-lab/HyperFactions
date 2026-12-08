@@ -18,10 +18,10 @@ import java.util.stream.Collectors;
  */
 public class BukkitPlatform implements Platform {
 
-    private final HyperFactionsBukkitPlugin plugin;
+    private final org.bukkit.plugin.java.JavaPlugin plugin;
     private final BukkitScheduler scheduler;
 
-    public BukkitPlatform(HyperFactionsBukkitPlugin plugin) {
+    public BukkitPlatform(org.bukkit.plugin.java.JavaPlugin plugin) {
         this.plugin = plugin;
         this.scheduler = new BukkitScheduler(plugin);
     }

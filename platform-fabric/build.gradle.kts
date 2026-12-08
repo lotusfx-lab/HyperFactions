@@ -46,15 +46,24 @@ tasks.shadowJar {
     archiveVersion.set("1.0.0")
     mergeServiceFiles()
 
-    // Keep our libraries private so they cannot clash with other plugins.
-    relocate("net.kyori", "dev.hyperfactions.libs.kyori")
-    relocate("com.github.benmanes.caffeine", "dev.hyperfactions.libs.caffeine")
-    relocate("com.zaxxer.hikari", "dev.hyperfactions.libs.hikari")
-    relocate("org.yaml.snakeyaml", "dev.hyperfactions.libs.snakeyaml")
-    relocate("com.google.gson", "dev.hyperfactions.libs.gson")
-
-    // JDBC drivers stay at their real coordinates: native extraction and
-    // DriverManager service lookup are safer that way.
+    // Keep shipped JAR tiny; runtime libraries are loaded separately.
+    exclude("org/sqlite/**")
+    exclude("com/mysql/**")
+    exclude("com/google/protobuf/**")
+    exclude("google/protobuf/**")
+    exclude("org/postgresql/**")
+    exclude("org/h2/**")
+    exclude("com/h2database/**")
+    exclude("net/kyori/**")
+    exclude("com/github/benmanes/**")
+    exclude("com/zaxxer/**")
+    exclude("org/yaml/snakeyaml/**")
+    exclude("com/google/gson/**")
+    exclude("org/slf4j/**")
+    exclude("org/jetbrains/**")
+    exclude("org/intellij/**")
+    exclude("org/checkerframework/**")
+    exclude("com/google/errorprone/**")
 }
 // supported versions: 1.16.5, 1.17.1, 1.18.2, 1.19.2, 1.19.4, 1.20.1, 1.20.4, 1.21.1, 1.21.3, 1.21.5, 26.3
 // To build for a different version, edit the compileOnly line above

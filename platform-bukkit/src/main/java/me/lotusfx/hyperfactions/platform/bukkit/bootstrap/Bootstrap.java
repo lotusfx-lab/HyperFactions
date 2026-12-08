@@ -1,0 +1,61 @@
+package me.lotusfx.hyperfactions.platform.bukkit.bootstrap;
+
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+
+/**
+ * Tiny bootstrap JAR entry point.
+ * 
+ * <p>Keeps the shipped JAR small. At server start it downloads all required runtime
+ * libraries (Adventure, economy, storage, etc.), injects them into the classpath,
+ * optionally downloads optional Bukkit plugins, then loads the real HyperFactions plugin.
+ */
+public class Bootstrap extends JavaPlugin {
+
+    @Override
+    public void onEnable() {
+        try {
+            saveDefaultConfig();
+        } catch (Exception ignored) {
+        }
+
+        boolean downloadDependencies = getConfig().getBoolean("bootstrap.download-dependencies", true);
+        boolean downloadOptionalPlugins = getConfig().getBoolean("bootstrap.download-optional-plugins", true);
+
+        if (downloadDependencies) {
+            File libDir = new File(getDataFolder(), "libs");
+            DependencyManager.bootstrapMaven(libDir, getClassLoader(), getLogger());
+        }
+
+        if (downloadOptionalPlugins) {
+            File pluginsFolder = getDataFolder().getParentFile();
+            DependencyManager.bootstrapOptionalPlugins(pluginsFolder, getLogger(), true);
+        }
+
+        // Load real plugin
+        try {
+            Class<?> real = Class.forName(
+                    "me.lotusfx.hyperfactions.platform.bukkit.HyperFactionsBukkitPlugin",
+                    true,
+                    getClassLoader());
+            real.getMethod("enable", JavaPlugin.class).invoke(null, this);
+        } catch (Exception e) {
+            getLogger().severe("Failed to start HyperFactions after bootstrapping: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        try {
+            Class<?> real = Class.forName(
+                    "me.lotusfx.hyperfactions.platform.bukkit.HyperFactionsBukkitPlugin",
+                    true,
+                    getClassLoader());
+            real.getMethod("disable", JavaPlugin.class).invoke(null, this);
+        } catch (Exception e) {
+            getLogger().warning("Error during HyperFactions shutdown: " + e.getMessage());
+        }
+    }
+}

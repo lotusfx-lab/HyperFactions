@@ -1,3 +1,52 @@
+# ============================================================
+# DATABASE CONFIGURATION
+# ============================================================
+# Server owners choose which database backend HyperFactions uses.
+#
+# Supported types (case-insensitive):
+#   sqlite      - Single-file local database (no external server needed). [default]
+#   mysql       - MySQL server. Also works with MariaDB.
+#   mariadb     - MariaDB server (alias for mysql driver).
+#   postgresql  - PostgreSQL server. Alias: postgres.
+#   h2          - Embedded H2 database (no external server needed).
+#
+# Connection settings apply to mysql / mariadb / postgresql.
+# For sqlite, only 'file' is needed.
+# For h2, only 'database' is needed (file path or jdbc name).
+
+# ============================================================
+# BOOTSTRAP / RUNTIME DEPENDENCY LOADING
+# ============================================================
+bootstrap:
+  # Automatically download required libraries (Adventure, JDBC drivers, etc.) at server start.
+  download-dependencies: true
+  # Automatically download optional Bukkit plugins (Vault, PlaceholderAPI) if not installed.
+  download-optional-plugins: true
+
+database:
+  # Database type: sqlite | mysql | mariadb | postgresql | h2
+  type: "sqlite"
+
+  # ---- SQLite ----
+  # Path to SQLite database file (relative to plugin data folder).
+  file: "hyperfactions.db"
+
+  # ---- MySQL / MariaDB / PostgreSQL ----
+  host: "127.0.0.1"
+  port: 3306                # MySQL=3306, PostgreSQL=5432
+  database: "hyperfactions"
+  username: "root"
+  password: ""
+
+  # ---- Connection pool / table ----
+  table-prefix: ""         # Extra prefix added after mandatory hf_ prefix
+  pool-size: 8              # Max concurrent connections
+  connection-timeout-ms: 10000
+  use-ssl: false
+
+  # ---- Migrations ----
+  auto-migrate: true        # Run schema migrations on startup
+
 config:
   # General settings
   general:

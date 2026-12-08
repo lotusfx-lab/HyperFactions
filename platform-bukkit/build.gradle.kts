@@ -23,15 +23,30 @@ tasks.shadowJar {
     archiveVersion.set("1.0.0")
     mergeServiceFiles()
 
-    // Keep our libraries private so they cannot clash with other plugins.
-    relocate("net.kyori", "me.lotusfx.hyperfactions.libs.kyori")
-    relocate("com.github.benmanes.caffeine", "me.lotusfx.hyperfactions.libs.caffeine")
-    relocate("com.zaxxer.hikari", "me.lotusfx.hyperfactions.libs.hikari")
-    relocate("org.yaml.snakeyaml", "me.lotusfx.hyperfactions.libs.snakeyaml")
-    relocate("com.google.gson", "me.lotusfx.hyperfactions.libs.gson")
+    // ---- Keep the shipped JAR tiny (target <= 7 MB) ----
+    // External libraries are NOT shaded. Bootstrap downloads and injects them at server start.
+    exclude("org/sqlite/**")          // SQLite JDBC + native binaries
+    exclude("com/mysql/**")           // MySQL Connector/J
+    exclude("com/google/protobuf/**") // MySQL transitive
+    exclude("org/postgresql/**")      // PostgreSQL JDBC
+    exclude("org/h2/**")              // H2 embedded database
+    exclude("com/h2database/**")      // H2 embedded database
 
-    // JDBC drivers stay at their real coordinates: native extraction and
-    // DriverManager service lookup are safer that way.
+    exclude("net/kyori/**")           // Adventure library
+    exclude("com/github/benmanes/**") // Caffeine cache
+    exclude("com/zaxxer/**")          // HikariCP pool
+    exclude("org/yaml/snakeyaml/**")  // SnakeYAML
+    exclude("com/google/gson/**")     // Gson
+    exclude("org/slf4j/**")           // SLF4J
+    exclude("org/jetbrains/**")       // Annotations
+    exclude("org/intellij/**")        // Annotations
+    exclude("org/checkerframework/**") // Annotations
+    exclude("com/google/errorprone/**") // Annotations
+    exclude("com/google/protobuf/**")  // Protobuf leftovers
+    exclude("google/protobuf/**")     // Protobuf resources
+
+    // No relocation needed because external libs are loaded at runtime,
+    // not shaded into this JAR.
 }
 
 tasks.build {

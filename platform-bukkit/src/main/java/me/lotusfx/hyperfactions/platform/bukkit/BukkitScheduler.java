@@ -12,9 +12,9 @@ import org.bukkit.scheduler.BukkitTask;
  */
 public class BukkitScheduler implements Scheduler {
 
-    private final HyperFactionsBukkitPlugin plugin;
+    private final org.bukkit.plugin.java.JavaPlugin plugin;
 
-    public BukkitScheduler(HyperFactionsBukkitPlugin plugin) {
+    public BukkitScheduler(org.bukkit.plugin.java.JavaPlugin plugin) {
         this.plugin = plugin;
     }
 

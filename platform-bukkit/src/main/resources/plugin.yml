@@ -1,6 +1,6 @@
 name: HyperFactions
 version: 1.0.0
-main: me.lotusfx.hyperfactions.platform.bukkit.HyperFactionsBukkitPlugin
+main: me.lotusfx.hyperfactions.platform.bukkit.bootstrap.Bootstrap
 api-version: 1.13
 description: HyperFactions - Universal factions plugin
 author: lotusfx-lab

@@ -146,7 +146,7 @@ public final class Settings {
 
         private Database(final YamlConfig config) {
             final String rawType = config.getString("type", "sqlite").trim().toLowerCase(Locale.ROOT);
-            if (rawType.equals("mariadb")) {
+            if (rawType.equals("mysql") || rawType.equals("mariadb")) {
                 this.type = StorageType.MYSQL;
             } else if (rawType.equals("postgres") || rawType.equals("postgresql")) {
                 this.type = StorageType.POSTGRESQL;
