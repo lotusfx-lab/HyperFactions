@@ -12,6 +12,9 @@ dependencies {
     compileOnly("com.github.MilkBowl:VaultAPI:1.7")
     compileOnly(libs.placeholderapi)
 
+    // Adventure components, MiniMessage, titles, action bar, serializers
+    compileOnly(libs.bundles.adventure)
+
     testImplementation(libs.paper.api)
     testImplementation(libs.mockbukkit)
     testImplementation(libs.junit.modern)

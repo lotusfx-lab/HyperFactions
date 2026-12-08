@@ -76,30 +76,60 @@ public class BukkitPlatformPlayer implements PlatformPlayer {
         player.sendMessage(legacyText);
     }
 
+    // ------------------------------------------------------------------
+    // Adventure component messaging
+    // ------------------------------------------------------------------
+
+    /** Send an Adventure component. */
+    public void sendComponent(net.kyori.adventure.text.Component component) {
+        me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.send(player, component);
+    }
+
+    /** Send MiniMessage markup. */
+    public void sendMiniMessage(String message) {
+        me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.sendMiniMessage(player, message);
+    }
+
+    /** Send an Adventure action bar. */
+    public void sendActionBarComponent(net.kyori.adventure.text.Component component) {
+        me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.actionBar(player, component);
+    }
+
+    /** Send MiniMessage action bar. */
+    public void sendActionBarMiniMessage(String message) {
+        me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.actionBarMiniMessage(player, message);
+    }
+
+    /** Send full-screen title + subtitle. */
+    public void sendTitleComponent(net.kyori.adventure.text.Component title,
+                                   net.kyori.adventure.text.Component subtitle,
+                                   int fadeInTicks, int stayTicks, int fadeOutTicks) {
+        me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.title(
+                player, title, subtitle, fadeInTicks, stayTicks, fadeOutTicks);
+    }
+
+    /** Send MiniMessage title + subtitle. */
+    public void sendTitleMiniMessage(String title, String subtitle,
+                                     int fadeInTicks, int stayTicks, int fadeOutTicks) {
+        me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.titleMiniMessage(
+                player, title, subtitle, fadeInTicks, stayTicks, fadeOutTicks);
+    }
+
     @Override
     public void sendActionBar(String legacyText) {
-        // Spigot 1.8.8 doesn't have sendActionBar - fall back to regular message
-        try {
-            // Try to call sendActionBar if it exists
-            java.lang.reflect.Method m = player.getClass().getMethod("sendActionBar", String.class);
-            m.invoke(player, legacyText);
-        } catch (Exception e) {
-            player.sendMessage(legacyText);
-        }
+        me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.actionBar(
+                player,
+                me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.legacy(
+                        legacyText == null ? "" : legacyText));
     }
 
     @Override
     public void sendTitle(String title, String subtitle, int fadeInTicks, int stayTicks, int fadeOutTicks) {
-        // Spigot 1.8.8 only has 2-arg sendTitle; try 5-arg if available
-        try {
-            java.lang.reflect.Method m = player.getClass().getMethod("sendTitle", String.class, String.class, int.class, int.class, int.class);
-            m.invoke(player, title, subtitle, fadeInTicks, stayTicks, fadeOutTicks);
-        } catch (Exception e) {
-            try {
-                player.sendTitle(title, subtitle);
-            } catch (Exception ignored) {
-            }
-        }
+        me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.title(
+                player,
+                me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.legacy(title == null ? "" : title),
+                me.lotusfx.hyperfactions.platform.bukkit.message.AdventureMessages.legacy(subtitle == null ? "" : subtitle),
+                fadeInTicks, stayTicks, fadeOutTicks);
     }
 
     @Override

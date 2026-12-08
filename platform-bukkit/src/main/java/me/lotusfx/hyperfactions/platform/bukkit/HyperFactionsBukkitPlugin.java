@@ -1,5 +1,8 @@
 package me.lotusfx.hyperfactions.platform.bukkit;
 
+import me.lotusfx.hyperfactions.platform.bukkit.event.BukkitEventBridge;
+import me.lotusfx.hyperfactions.platform.bukkit.event.BukkitEventListeners;
+
 import me.lotusfx.hyperfactions.core.update.UpdateChecker;
 
 import me.lotusfx.hyperfactions.api.platform.Platform;
@@ -23,6 +26,9 @@ public class HyperFactionsBukkitPlugin {
     private static JavaPlugin instance;
     private static Platform platform;
     private static Storage storage;
+    private static me.lotusfx.hyperfactions.api.event.EventBus eventBusField;
+    private static BukkitEventBridge eventBridgeField;
+    private static BukkitEventListeners eventListenersField;
 
     public static void enable(JavaPlugin plugin) {
         instance = plugin;
@@ -63,6 +69,30 @@ public class HyperFactionsBukkitPlugin {
         // Initialize platform
         platform = new BukkitPlatform(plugin);
 
+        // ---- Custom events + listeners + Adventure messaging ----
+        try {
+            me.lotusfx.hyperfactions.api.event.EventBus eventBus;
+            me.lotusfx.hyperfactions.api.HyperFactions hf = me.lotusfx.hyperfactions.api.HyperFactionsProvider.getOrNull();
+            if (hf != null && hf.getEvents() != null) {
+                eventBus = hf.getEvents();
+            } else {
+                eventBus = new me.lotusfx.hyperfactions.core.event.EventBusImpl(plugin.getLogger());
+            }
+            eventBusField = eventBus;
+
+            BukkitEventBridge eventBridge = new BukkitEventBridge(plugin, eventBus);
+            eventBridge.register();
+            eventBridgeField = eventBridge;
+
+            BukkitEventListeners eventListeners = new BukkitEventListeners(plugin);
+            eventListeners.register();
+            eventListenersField = eventListeners;
+
+            plugin.getLogger().info("Registered custom Bukkit events + listeners + Adventure messaging.");
+        } catch (Exception e) {
+            plugin.getLogger().warning("Event listener registration failed: " + e.getMessage());
+        }
+
         // Initialize storage from config.yml 'database' section
         try {
             storage = createStorage(plugin);
@@ -96,6 +126,18 @@ public class HyperFactionsBukkitPlugin {
 
     public static Storage getStorage() {
         return storage;
+    }
+
+    public static me.lotusfx.hyperfactions.api.event.EventBus getEvents() {
+        return eventBusField;
+    }
+
+    public static BukkitEventBridge getEventBridge() {
+        return eventBridgeField;
+    }
+
+    public static BukkitEventListeners getEventListeners() {
+        return eventListenersField;
     }
 
     // ------------------------------------------------------------------
