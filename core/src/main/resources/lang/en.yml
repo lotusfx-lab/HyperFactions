@@ -1,74 +1,114 @@
-# English language (built-in fallback)
 admin:
-  reloaded: "<green>Configuration reloaded.</green>"
-  saved: "<green>Saved.</green>"
-  version: "<gold>HyperFactions</gold> <gray>v</gray><white>%version%</white>"
-
+  reloaded: <green>Configuration reloaded.</green>
+  saved: <green>Saved.</green>
+  version: <gold>HyperFactions</gold> <gray>v</gray><white>%version%</white>
 bank:
-  balance: "<gray>Faction bank:</gray> <gold>%amount%</gold>"
-  deposited: "<green>Deposited</green> <gold>%amount%</gold> <green>into faction bank.</green>"
-  withdrew: "<green>Withdrew</green> <gold>%amount%</gold> <green>from faction bank.</green>"
-
+  balance: <gray>Faction bank:</gray> <gold>%amount%</gold>
+  deposited: <green>Deposited</green> <gold>%amount%</gold> <green>into faction bank.</green>
+  withdrew: <green>Withdrew</green> <gold>%amount%</gold> <green>from faction bank.</green>
 chat:
-  channel: "<gray>Chat channel set to</gray> <aqua>%channel%</aqua>."
-  no-faction: "<red>You are not in a faction.</red>"
-
+  channel: <gray>Chat channel set to</gray> <aqua>%channel%</aqua>.
+  no-faction: <red>You are not in a faction.</red>
 chest:
-  contents: "<gray>Faction chest contents.</gray>"
-  empty: "<gray>Faction chest is empty.</gray>"
-
+  contents: <gray>Faction chest contents.</gray>
+  empty: <gray>Faction chest is empty.</gray>
 claim:
-  success: "<green>Chunk claimed.</green>"
-  unclaimed-all: "<green>All your claims were unclaimed.</green>"
-
+  success: <green>Chunk claimed.</green>
+  unclaimed-all: <green>All your claims were unclaimed.</green>
 command:
-  invalid-amount: "<red>Invalid amount.</red>"
-  no-permission: "<red>You don't have permission.</red>"
-  player-only: "<red>Only players can use this command.</red>"
-  unknown: "<red>Unknown command. Try /f help.</red>"
-  usage: "<yellow>Usage:</yellow> <gray>%usage%</gray>"
-
+  invalid-amount: <red>Invalid amount.</red>
+  no-permission: <red>You don't have permission.</red>
+  player-only: <red>Only players can use this command.</red>
+  unknown: <red>Unknown command. Try /f help.</red>
+  usage: <yellow>Usage:</yellow> <gray>%usage%</gray>
 faction:
-  created: "<green>Faction <aqua>%name%</aqua> created.</green>"
-  invite-received: "<green>You received an invite to <aqua>%faction%</aqua>.</green>"
-  motd: "<gold>%faction%</gold> <gray>MOTD:</gray> <white>%motd%</white>"
-
+  created: <green>Faction <aqua>%name%</aqua> created.</green>
+  invite-received: <green>You received an invite to <aqua>%faction%</aqua>.</green>
+  motd: <gold>%faction%</gold> <gray>MOTD:</gray> <white>%motd%</white>
 gui:
-  unknown: "<red>Unknown menu.</red>"
-
+  unknown: <red>Unknown menu.</red>
 home:
-  teleported: "<green>Teleported home.</green>"
-  warmup: "<yellow>Teleporting in %seconds%s...</yellow>"
-
+  teleported: <green>Teleported home.</green>
+  warmup: <yellow>Teleporting in %seconds%s...</yellow>
 language:
-  unknown: "<red>Unknown language <aqua>%language%</aqua>.</red>"
-
+  unknown: <red>Unknown language <aqua>%language%</aqua>.</red>
 map:
-  header: "<gold>Faction map</gold> <gray>- your chunk +</gray> <aqua>claims</aqua>"
-
+  header: <gold>Faction map</gold> <gray>- your chunk +</gray> <aqua>claims</aqua>
 power:
-  info: "<gray>Power:</gray> <aqua>%power%</aqua><gray>/</gray><aqua>%max%</aqua> <gray>Faction:</gray> <aqua>%faction_power%</aqua>"
-
+  info: <gray>Power:</gray> <aqua>%power%</aqua><gray>/</gray><aqua>%max%</aqua> <gray>Faction:</gray> <aqua>%faction_power%</aqua>
 quest:
-  claimed: "<green>Rewards claimed for <aqua>%quest%</aqua>.</green>"
-  completed: "<green>Quest <aqua>%quest%</aqua> completed!</green>"
-
+  claimed: <green>Rewards claimed for <aqua>%quest%</aqua>.</green>
+  completed: <green>Quest <aqua>%quest%</aqua> completed!</green>
 result:
-  error: "<red>Something went wrong.</red>"
-  no_faction: "<red>You are not in a faction.</red>"
-  no_permission: "<red>You don't have permission.</red>"
-  target_not_found: "<red>Target not found.</red>"
-
+  error: <red>Something went wrong.</red>
+  no_faction: <red>You are not in a faction.</red>
+  no_permission: <red>You don't have permission.</red>
+  target_not_found: <red>Target not found.</red>
 shield:
-  active: "<green>Shield active</green> <gray>(%hours%h remaining).</gray>"
-  inactive: "<red>No shield active.</red>"
-
+  active: <green>Shield active</green> <gray>(%hours%h remaining).</gray>
+  inactive: <red>No shield active.</red>
 siege:
-  info: "<gold>Siege</gold> <gray>in progress</gray> <aqua>%progress%</aqua><gray>/</gray><aqua>%required%</aqua>"
-
+  info: <gold>Siege</gold> <gray>in progress</gray> <aqua>%progress%</aqua><gray>/</gray><aqua>%required%</aqua>
 upgrade:
-  purchased: "<green>Purchased upgrade <aqua>%upgrade%</aqua>.</green>"
-
+  purchased: <green>Purchased upgrade <aqua>%upgrade%</aqua>.</green>
 warp:
-  teleported: "<green>Teleported to warp <aqua>%warp%</aqua>.</green>"
-  warmup: "<yellow>Warping in %seconds%s...</yellow>"
+  teleported: <green>Teleported to warp <aqua>%warp%</aqua>.</green>
+  warmup: <yellow>Warping in %seconds%s...</yellow>
+main_menu: §6§lHyperFactions§r
+create_faction: Create Faction
+disband_faction: Disband Faction
+claim_chunk: Claim Chunk
+release_claim: Release Claim
+set_home: Set Home
+teleport_home: Teleport Home
+show_power: Show Power
+view_leaderboard: View Leaderboard
+open_bank: Open Bank
+deposit_money: Deposit Money
+withdraw_money: Withdraw Money
+faction_war: Faction War
+ally_faction: Ally Faction
+truce_faction: Truce Faction
+set_enemy: Set Enemy
+set_neutral: Set Neutral
+faction_created: §aYour faction §e{faction}§a has been created!
+faction_disbanded: §cYour faction §e{faction}§c has been disbanded!
+you_are_leader: §7You are the §6Leader§7 of §e{faction}.
+you_are_officer: §7You are an §6Officer§7 of §e{faction}.
+you_are_member: §7You are a §6Member§7 of §e{faction}.
+faction_not_found: §cFaction §e{faction}§c not found.
+you_are_not_in_faction: §cYou are not in a faction.
+faction_already_exists: §cA faction with this name already exists.
+faction_name_too_long: §cFaction name cannot exceed 20 characters.
+claim_success: §aChunk claimed successfully!
+claim_failed: §cFailed to claim chunk. Not enough power?
+claim_already_claimed: §cThis chunk is already claimed.
+power_insufficient: '§cYou don''t have enough power! Current: §6{power}§c, Required: §6{required}.'
+home_set: §aYour home has been set!
+home_set_too_many: §cYou have reached the maximum number of homes!
+home_cooldown: §cYour home is on cooldown! §6{remaining}§c seconds remaining.
+home_unknown: §cHome not found.
+warp_set: §aWarp §e{warp}§a has been set!
+warp_not_found: §cWarp §e{warp}§c not found.
+warp_cooldown: §cWarp on cooldown! §6{remaining}§c seconds remaining.
+money_format: §6${amount}
+balance_title: §6Balance
+deposit_success: §aDeposited §6${amount}§a into faction bank.
+withdraw_success: §aWithdrew §6${amount}§a from faction bank.
+insufficient_funds: §cInsufficient funds! You have §6${balance}§c.
+withdraw_insufficient: §cNot enough faction funds! Faction has §6${faction_balance}§c.
+chat_global: §f[G] §r{message}
+chat_local: §f[L] §r{message}
+chat_faction: §f[F] §r{message}
+chat_alliance: §f[A] §r{message}
+chat_truce: §f[T] §r{message}
+quest_completed: §cQuest §e{quest}§c completed! rewarded §6{reward}§c.
+quest_progress: '§7Progress: §6{progress}§7/§6{total}'
+upgrade_purchased: '§aUpgrade §e{upgrade}§a purchased! Cost: §6${cost}.'
+upgrade_insufficient: §cInsufficient funds for upgrade!
+upgrade_max_level: §cThis upgrade is already at maximum level!
+leaderboard_title: §6§lLeaderboard
+power_leaderboard: §fPower Leaderboard
+bank_leaderboard: §fBank Leaderboard
+no_data: §cNo data available.
+permission_denied: §cYou don't have permission to use this command.

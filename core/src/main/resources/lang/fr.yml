@@ -1,0 +1,58 @@
+main_menu: §6§lHyperFactions§r
+create_faction: Créer une faction
+disband_faction: Dissoudre une faction
+claim_chunk: Réclamer un chunk
+release_claim: Libérer une réclamation
+set_home: Définir un foyer
+teleport_home: Téléporter au foyer
+show_power: Montrer la puissance
+view_leaderboard: Voir le tableau des leaders
+open_bank: Ouvrir la banque
+deposit_money: Déposer de l'argent
+withdraw_money: Retirer de l'argent
+faction_war: Guerre de faction
+ally_faction: Allier une faction
+truce_faction: Truce faction
+set_enemy: Définir un ennemi
+set_neutral: Définir un neutre
+faction_created: §aVotre faction {faction} a été créée !
+faction_disbanded: §cVotre faction {faction} a été dissoute !
+you_are_leader: §7Vous êtes le §6Leader§7 de {faction}.
+you_are_officer: §7Vous êtes un §6Officier§7 de {faction}.
+you_are_member: §7Vous êtes un §6Member§7 de {faction}.
+faction_not_found: §cLa faction {faction} n'existe pas.
+you_are_not_in_faction: §cVous n'êtes pas dans une faction.
+faction_already_exists: §cUne faction avec ce nom existe déjà.
+faction_name_too_long: §cLe nom de la faction ne peut pas dépasser 20 caractères.
+claim_success: §aChunk réclamé avec succès !
+claim_failed: §cÉchec de la réclamation. Pas assez de pouvoir ?
+claim_already_claimed: §cCe chunk est déjà réclamé.
+power_insufficient: '§cVous n''avez pas assez de pouvoir ! Actuel: {power}, Requis: {required}.'
+home_set: §aVotre maison a été définie !
+home_set_too_many: §cVous avez atteint le nombre maximum de maisons !
+home_cooldown: §aVotre maison est en cooldown ! {remaining} secondes restantes.
+home_unknown: §cMaison introuvable.
+warp_set: §aRaccourci {warp} a été défini !
+warp_not_found: §cRaccourci {warp} introuvable.
+warp_cooldown: §cRaccourci en cooldown ! {remaining} secondes restantes.
+money_format: §6${amount}
+balance_title: §6Solde
+deposit_success: §aDéposité {amount} dans la banque de la faction.
+withdraw_success: §aRetiré {amount} du banque de la faction.
+insufficient_funds: §cFonds insuffisants ! Vous avez {balance}.
+withdraw_insufficient: §cFonds insuffisants de faction ! La faction a {faction_balance}.
+chat_global: §f[G] {message}
+chat_local: §f[L] {message}
+chat_faction: §f[F] {message}
+chat_alliance: §f[A] {message}
+chat_truce: §f[T] {message}
+quest_completed: '§cQuête {quest} terminée ! Récompense: {reward}.'
+quest_progress: '§7Progression : {progress}/{total}'
+upgrade_purchased: '§aMise à jour {upgrade} achetée ! Coût: {cost}.'
+upgrade_insufficient: §cFonds insuffisants pour la mise à jour !
+upgrade_max_level: §cCette mise à jour est déjà au niveau maximum !
+leaderboard_title: §6§lClassement
+power_leaderboard: §fClassement de puissance
+bank_leaderboard: §fClassement bancaire
+no_data: §cAucune donnée disponible.
+permission_denied: §cVous n'avez pas la permission d'utiliser cette commande.

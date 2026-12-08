@@ -15,9 +15,9 @@ dependencies {
     // Adventure components, MiniMessage, titles, action bar, serializers
     compileOnly(libs.bundles.adventure)
 
-    testImplementation(libs.paper.api)
-    testImplementation(libs.mockbukkit)
-    testImplementation(libs.junit.modern)
+    testImplementation(libs.spigot.api)
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.shadowJar {

@@ -70,7 +70,7 @@
 1. **Download** [`HyperFactions-1.0.0.jar`](https://github.com/lotusfx-lab/HyperFactions/releases/latest)
 2. Put it in your server **`plugins/`** folder *(Bukkit family)* or **`mods/`** *(Fabric)*
 3. **Start the server.** First start:
-   - Copies default `config.yml`, `commands.yml`, `permissions.yml`, `languages/`, `menus/`
+   - Copies default `config.yml`, `commands.yml`, `permissions.yml`, `lang/`, `menus/`
    - Downloads required runtime libraries into `plugins/HyperFactions/libs/`
    - Attempts to fetch optional **Vault** + **PlaceholderAPI** *(if not already installed and `bootstrap.download-optional-plugins: true`)*
 4. **Optional** plugins:

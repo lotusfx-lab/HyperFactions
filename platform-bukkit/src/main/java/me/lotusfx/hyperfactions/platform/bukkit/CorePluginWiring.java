@@ -285,7 +285,10 @@ public final class CorePluginWiring {
         }
 
         // language packs shipped by HyperFactions -> lang/
-        copy("lang/en.yml", dataDirectory.resolve("lang").resolve("en.yml"), loader, logger);
+        String[] languages = {"en", "es", "fr", "de"};
+        for (String code : languages) {
+            copy("lang/" + code + ".yml", dataDirectory.resolve("lang").resolve(code + ".yml"), loader, logger);
+        }
     }
 
     private static void copy(String resource, Path target, ClassLoader loader, Logger logger) {

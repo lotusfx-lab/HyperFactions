@@ -106,7 +106,7 @@ docs: update README with Fabric build instructions
 4. Add translation if needed
 
 ### Adding a New Language
-1. Create file: `api/src/main/resources/languages/<code>.yml`
+1. Create file: `core/src/main/resources/lang/<code>.yml`
 2. Translate all keys from the English default
 3. Add the language code to `Settings.java` if needed
 4. Test with `/lang <code>` in-game

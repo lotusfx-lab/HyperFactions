@@ -240,7 +240,7 @@ plugins/HyperFactions/
     economy.yml
     territory.yml
   upgrades.yml
-  languages/
+  lang/
     en.yml
     ru.yml
     ...
