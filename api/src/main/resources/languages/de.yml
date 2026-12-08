@@ -1,124 +1,79 @@
-# German language file
-de:
-  command.help.header: "&7HyperFactions &fv%version%&7 - Seite %page% von %pages%"
-  command.help.line: "&7 &l%usage% &8- &f%description%"
-  command.unknown: "&cUnbekannter Befehl: &e%input%"
-  command.no-permission: "&cSie haben keine Berechtigung für diesen Befehl!"
-  command.player-only: "&cDieser Befehl kann nur von Spielern verwendet werden!"
-  command.usage: "&7Verwendung: &f/%usage%"
-  command.invalid-amount: "&cUngültiger Betrag! Bitte geben Sie eine gültige Zahl ein."
-  
-  result.no_faction: "&cSie sind keiner Fraktion zugehörig!"
-  result.target_not_found: "&cZiel-Faktion/Spieler nicht gefunden!"
-  result.error: "&c ist ein Fehler aufgetreten!"
-  result.success: "&aErfolg!"
-  result.no_permission: "&cSie haben keine Berechtigung!"
-  result.key: "result."
-  
-  faction.info.header: "&6--- &f% faction% &6---"
-  faction.info.name: "&7Name: &f% faction%"
-  faction.info.tag: "&7Tag: &f% tag%"
-  faction.info.leader: "&7Anführer: &f% leader%"
-  faction.info.members: "&7Mitglieder: &f% members% &7(&f online% online%&f/&f% maxmembers%&f)"
-  faction.info.power: "&7Macht: &f% power% &7(&f% maxpower%&f)"
-  faction.info.claims: "&7Ansprüche: &f% claims% &7(&f% maxclaims%&f)"
-  faction.info.bank: "&7Bank: &f% bank%"
-  faction.info.relation: "&7Beziehung: &f% relation%"
-  faction.info.description: "&7Beschreibung: &f% description%"
-  faction.info.motd: "&7MOTD: &f% motd%"
-  
-  bank.balance: "&7Fraktion &f% faction% &7Kontostand: &f% balance%"
-  bank.deposited: "&aEingezahlt &f% amount% &7in die Fraktionskasse"
-  bank.withdrew: "&aAbgehoben &f% amount% &7aus der Fraktionskasse"
-  
-  upgrade.list.header: "&6--- &Verbesserungen &6---"
-  upgrade.list.line: "&7%upgrade% &8Level: &f% level%&8/&f% max% &7- &f% description%"
-  upgrade.purchased: "&aErworben &f%upgrade% &a Level %level%"
-  
-  shield.active: "&7Ihr Schild ist aktiv für &f% time%"
-  shield.inactive: "&cSie haben kein aktives Schild"
-  shield.activated: "&aSchild aktiviert!"
-  
-  war.list.header: "&6--- &Kriege &6---"
-  war.list.line: "&7%attacker% &7(&f% attacker_score%&f) &7vs &7%defender% &7(&f% defender_score%&f) &7- &f% score%"
-  war.declared: "&aKrieg gegen &f% faction% erklärt!"
-  war.ended: "&aKrieg beendet! &f% winner% %hat gewonnen!"
-  
-  siege.info: "&7Fortschritt des Belagerungskampfs: &f%.1f%%"
-  siege.started: "&aBelagerung gestartet!"
-  
-  quest.list.header: "&6--- &Quests &6---"
-  quest.list.line: "&7%quest% &8(&f% state%&8) &7- &f% description%"
-  quest.started: "&aQuest gestartet: &f% quest%"
-  quest.completed: "&aQuest abgeschlossen: &f% quest%"
-  quest.claimed: "&aQuest-Belohnungen eingelöst!"
-  
-  chat.no-faction: "&cSie haben keine Fraktion zum Chatten!"
-  chat.channel: "&7Chat-Kanal gesetzt auf &f% channel%"
-  
-  language.unknown: "&cUnbekannter Sprachcode: &e% language%"
-  language.set: "&aSprache gesetzt auf &f% language%"
-  
-  gui.unknown: "&cUnbekanntes Menü: &e% menu%"
-  
-  admin.reloaded: "&aPlugin neu geladen!"
-  admin.saved: "&aPlugin gespeichert!"
-  admin.version: "&7HyperFactions &fv% version%"
-  admin.faction-deleted: "&aFaktion &f% faction% gelöscht!"
-  
-  claim.success: "&a% amount% Chunk(s) beansprucht!"
-  claim.unclaimed: "&aChunk freigegeben!"
-  claim.unclaimed-all: "&aAlle &f% amount% &a Chunks freigegeben!"
-  
-  power.info: "&7Fraktion &f% faction% &7Macht: &f% power%&7/&f% maxpower%"
-  
-  home.set: "&aHeim &f% name% ! eingerichtet!"
-  home.deleted: "&aHeim &f% name% ! gelöscht!"
-  home.list.header: "&7Heime: &f% amount%"
-  home.list.line: "&7% name% &7(&f world% &fx: &f% x% &fz: &f% z%)"
-  home.warmup: "&7Teleport in &f% seconds%...s"
-  home.teleported: "&aTeleportiert heim!"
-  home.cooldown: "&cSie müssen &f% seconds% &cSekunden warten, bevor Sie erneut teleportieren können"
-  
-  warp.set: "&aWarp &f% name% ! eingerichtet!"
-  warp.deleted: "&aWarp &f% name% ! gelöscht!"
-  warp.list.header: "&7Warps: &f% amount%"
-  warp.list.line: "&7% name% &7(&f password: &f% password%)"
-  warp.warmup: "&7Teleport in &f% seconds%...s"
-  warp.teleported: "&aTeleportiert zum Warp!"
-  warp.cooldown: "&cSie müssen &f% seconds% &cSekunden warten, bevor Sie einen Warp erneut benutzen können"
-  warp.password-protected: "&cDieser Warp ist durch ein Passwort geschützt"
-  warp.password-verified: "&aPasswort verifiziert!"
-  
-  map.header: "&6--- &Karte &6---"
-  
-  leaderboard.header: "&6--- &fWertungstabelle: &f% type% &6---"
-  leaderboard.line: "&7%rank%. &f% faction% &7- &f% value%"
-  
-  relation.set: "&aBeziehung auf &f% relation% &mit &f% faction% gesetzt%"
-  relation.your: "&7Ihre Beziehung: &f% relation%"
-  
-  faction.created: "&aFaktion &f% faction% erstellt!"
-  faction.renamed: "&aFaktion &f% faction% umbenannt!"
-  faction.tag-set: "&aTag &f% tag% gesetzt!"
-  faction.description-set: "&aBeschreibung gesetzt!"
-  faction.motd-set: "&aMOTD gesetzt!"
-  faction.opened: "&aFaktion geöffnet!"
-  faction.closed: "&aFaktion geschlossen!"
-  faction.invited: "&aEinladung an &f% player% gesendet!"
-  faction.joined: "&aFaktion &f% faction% beigetreten!"
-  faction.left: "&aDie Faktion verlassen"
-  faction.kicked: "&c% player% %aus der Faktion gekickt!"
-  faction.unbanned: "&a% player% %aus der Entbannt wurde!"
-  faction.info: "&fFaktion Informationen"
-  faction.list.header: "&6--- &fFaktionen &6---"
-  faction.list.line: "&7%rank%. &f% faction% &7- &f% members%&7/&f% maxmembers% &7- &f% power%"
-  
-  upgrade.list.header: "&6--- &Verbesserungen &6---"
-  upgrade.list.line: "&7%upgrade% &8Level: &f% level%&8/&f% max% &7- &f% description%"
-  
-  chest.empty: "&cChest leer!"
-  chest.contents: "&7Inhalt der Chest: &f% slots%&7/&f% size% Slots"
-  chest.line: "&7Slot &f% slot%&7: &f% material% &7x% amount%"
-  
-  result.faction-deleted: "&aFaktion gelöscht!"
+# German Language File
+main_menu: "§6§lHyperFactions§r"
+create_faction: "Faktion erstellen"
+disband_faction: "Faktion auflösen"
+claim_chunk: "Chunk reklamieren"
+release_claim: "Reklamation freigeben"
+set_home: "Heim festlegen"
+teleport_home: "Zum Heim teleportieren"
+show_power: "Macht anzeigen"
+view_leaderboard: "Leaderboard anzeigen"
+open_bank: "Bank öffnen"
+deposit_money: "Geld einzahlen"
+withdraw_money: "Geld abheben"
+faction_war: "Fraktionskrieg"
+ally_faction: "Fraktion allied"
+truce_faction: "Truce faction"
+set_enemy: "Feind setzen"
+set_neutral: "Neutral setzen"
+
+# Factions
+faction_created: "§aDeine Fraktion {faktion} wurde erstellt!"
+faction_disbanded: "§cDeine Fraktion {faktion} wurde aufgelöst!"
+you_are_leader: "§7Du bist der §6Führer§7 der {faktion}."
+you_are_officer: "§7Du bist ein §6Offizier§7 der {faktion}."
+you_are_member: "§7Du bist ein §6Mitglied§7 der {faktion}."
+faction_not_found: "§cDie Fraktion {faktion} existiert nicht."
+you_are_not_in_faction: "§cDu bist keiner Fraktion."
+faction_already_exists: "§cEs existiert bereits eine Fraktion mit diesem Namen."
+faction_name_too_long: "§cDer Namen der Fraktion darf 20 Zeichen nicht überschreiten."
+
+# Claims
+claim_success: "§aChunk erfolgreich reklamiert!"
+claim_failed: "§cFehler beim Reklamieren. Nicht genug Macht?"
+claim_already_claimed: "§cDieser Chunk ist bereits reklamiert."
+power_insufficient: "§cDu hast nicht genug Macht! Aktuell: {power}, Erforderlich: {required}."
+
+# Homes
+home_set: "§aDein Heim wurde gesetzt!"
+home_set_too_many: "§cDu hast die maximale Anzahl an Häusern erreicht!"
+home_cooldown: "§cDein Heim ist im Cooldown! {remaining} Sekunden remaining."
+home_unknown: "§cHeim nicht gefunden."
+
+# Warps
+warp_set: "§aWarp {warp} wurde gesetzt!"
+warp_not_found: "§cWarp {warp} nicht gefunden."
+warp_cooldown: "§cWarp im Cooldown! {remaining} Sekunden remaining."
+
+# Economy
+money_format: "§6${amount}"
+balance_title: "§6Saldo"
+deposit_success: "§a{amount} wurde in die Faktionbank eingezahlt."
+withdraw_success: "§a{amount} wurde aus der Faktionbank entnommen."
+insufficient_funds: "§cUnzureichende Mittel! Du hast {balance}."
+withdraw_insufficient: "§cNicht genug Faktionmittel! Die Fraktion hat {faction_balance}."
+
+# Chat
+chat_global: "§f[G] {message}"
+chat_local: "§f[L] {message}"
+chat_faction: "§f[F] {message}"
+chat_alliance: "§f[A] {message}"
+chat_truce: "§f[T] {message}"
+
+# Quests
+quest_completed: "§cQuest {quest} abgeschlossen! Belohnung: {reward}."
+quest_progress: "§7Fortschritt: {progress}/{total}"
+
+# Upgrades
+upgrade_purchased: "§aUpgrade {upgrade} gekauft! Kosten: {cost}."
+upgrade_insufficient: "§cNicht genug Mittel für Upgrade!"
+upgrade_max_level: "§cDiese Erweiterung ist bereits auf Maximum !"
+
+# Leaderboards
+leaderboard_title: "§6§lWertungen"
+power_leaderboard: "§fMacht-Wertungen"
+bank_leaderboard: "§fBank-Wertungen"
+no_data: "§cKeine Daten verfügbar."
+
+# Permissions
+permission_denied: "§cDu hast keine Erlaubnis für diesen Befehl."

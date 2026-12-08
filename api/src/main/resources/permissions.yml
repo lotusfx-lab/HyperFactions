@@ -1,0 +1,216 @@
+# HyperFactions Permissions Configuration
+# Server owners can customize permission nodes and hierarchical relationships.
+# This file is reloaded on plugin reload (or via /f reload permissions).
+
+# General Permission Format:
+# permission_node:
+#   description: description shown in permissions help
+#   default: default permission for players (if using a permissions plugin)
+#   children: child permission nodes (for hierarchical permissions)
+
+# ============================================================================
+# CORE PERMISSION NODES
+# ============================================================================
+
+# Faction creation and management
+hyperfactions.factions:
+  description: "Access to all faction commands"
+  children:
+    hyperfactions.faction.create: "Create new factions"
+    hyperfactions.faction.disband: "Disband factions"
+    hyperfactions.faction.rename: "Rename factions"
+    hyperfactions.faction.tag: "Set faction tag/motd"
+
+# Claiming system
+hyperfactions.claim:
+  description: "Access to claim-related commands"
+  children:
+    hyperfactions.claim: "Claim chunks"
+    hyperfactions.claim.all: "Unclaim all chunks"
+    hyperfactions.claim.others: "Claim chunks as non-leader"
+
+# Home and warp system
+hyperfactions.home:
+  description: "Access to home/warp commands"
+  children:
+    hyperfactions.home: "Set and teleport to homes"
+    hyperfactions.warp: "Use faction warps"
+    hyperfactions.warp.set: "Set faction warps"
+
+# Economy system
+hyperfactions.economy:
+  description: "Access to economy commands"
+  children:
+    hyperfactions.economy: "Bank balance and transactions"
+    hyperfactions.economy.deposit: "Deposit money"
+    hyperfactions.economy.withdraw: "Withdraw money"
+
+# War and PvP system
+hyperfactions.war:
+  description: "Access to war and siege commands"
+  children:
+    hyperfactions.war: "Declare war"
+    hyperfactions.siege: "Start sieges"
+    hyperfactions.shield: "Manage shields"
+
+# Chat system
+hyperfactions.chat:
+  description: "Access to chat commands"
+  children:
+    hyperfactions.chat: "Change chat channels"
+    hyperfactions.spy: "Toggle spy mode"
+
+# Quests and upgrades
+hyperfactions.quests:
+  description: "Access to quest commands"
+  children:
+    hyperfactions.quests: "View quests"
+    hyperfactions.quest: "Track quest progress"
+
+hyperfactions.upgrades:
+  description: "Access to upgrade commands"
+  children:
+    hyperfactions.upgrades: "View upgrades"
+    hyperfactions.upgrade.purchase: "Purchase upgrades"
+
+# Information and management
+hyperfactions.info:
+  description: "Show faction information"
+  children:
+    hyperfactions.list: "List factions"
+    hyperfactions.members: "List faction members"
+
+# Admin commands
+hyperfactions.admin:
+  description: "Admin-level commands"
+  default: "op"
+  children:
+    hyperfactions.reload: "Reload configuration"
+    hyperfactions.debug: "Toggle debug mode"
+    hyperfactions.admin: "Admin panel access"
+
+# Version and help
+hyperfactions.version:
+  description: "Show plugin version"
+  default: "true"
+
+hyperfactions.help:
+  description: "Show help information"
+  default: "true"
+
+# ============================================================================
+# BUCKET PERMISSIONS (for LuckPerms integration)
+# ============================================================================
+
+# These are the primary permission nodes that should be assigned to groups
+# in LuckPerms or other permissions plugins.
+
+# Faction Leaders
+# - Can create, manage, and disband their faction
+# - Can claim/unclaim chunks
+# - Can set homes and warps
+# - Can manage faction economy
+leader:
+  description: "Faction leader permissions"
+  nodes:
+    - hyperfactions.faction.create
+    - hyperfactions.faction.disband
+    - hyperfactions.faction.rename
+    - hyperfactions.faction.tag
+    - hyperfactions.claim
+    - hyperfactions.claim.all
+    - hyperfactions.home
+    - hyperfactions.warp
+    - hyperfactions.warp.set
+    - hyperfactions.economy
+    - hyperfactions.economy.deposit
+    - hyperfactions.economy.withdraw
+    - hyperfactions.war
+    - hyperfactions.siege
+    - hyperfactions.shield
+    - hyperfactions.quests
+    - hyperfactions.upgrades
+    - hyperfactions.upgrade.purchase
+    - hyperfactions.info
+    - hyperfactions.list
+    - hyperfactions.members
+
+# Faction Officers
+# - Can help manage the faction
+# - Can invite/manage members
+# - Can claim chunks (with limits)
+officer:
+  description: "Faction officer permissions"
+  nodes:
+    - hyperfactions.faction.tag
+    - hyperfactions.claim
+    - hyperfactions.home
+    - hyperfactions.economy.deposit
+    - hyperfactions.war
+    - hyperfactions.shield
+    - hyperfactions.quests
+
+# Faction Members
+# - Basic faction participation
+# - Can claim (with limits)
+member:
+  description: "Faction member permissions"
+  nodes:
+    - hyperfactions.claim
+    - hyperfactions.home
+    - hyperfactions.info
+    - hyperfactions.list
+
+# Faction Recruits
+# - Basic participation only
+recruit:
+  description: "Faction recruit permissions"
+  nodes:
+    - hyperfactions.info
+
+# ============================================================================
+# DEFAULT PERMISSION SETS (for reference)
+# ============================================================================
+
+# Suggested group mappings for LuckPerms:
+#
+# [Faction Leader]
+# - All nodes under "leader" above
+#
+# [Faction Officer]
+# - All nodes under "officer" above
+#
+# [Faction Member]
+# - All nodes under "member" above
+#
+# [Faction Recruit]
+# - All nodes under "recruit" above
+#
+# [Neutral/Unaffiliated]
+# - No faction permissions (or minimal)
+
+# ============================================================================
+# LUCKPERS INTEGRATION NOTES
+# ============================================================================
+
+# The permission nodes above can be directly assigned in LuckPerms.
+# Use the "nodes" section for each group, or use wildcards:
+#
+# Leader:   * (all nodes above)
+# Officer:  hyperfactions.* (all faction-related permissions)
+# Member:   hyperfactions.claim, hyperfactions.home, hyperfactions.info
+# Recruit:  (minimal permissions)
+#
+# You can also use the "children" hierarchy - assigning a parent node
+# automatically grants all child nodes.
+
+# ============================================================================
+# VAULT ECONOMY NOTES
+# ============================================================================
+
+# Vault economy symbol format:
+# - Use hyperfactions.economy.symbol placeholder in messages
+# - format_amount(amount) returns formatted string with symbol
+#
+# Example placeholder: %hyperfactions_balance%
+# Returns: "$100.00" or similar based on economy plugin config
