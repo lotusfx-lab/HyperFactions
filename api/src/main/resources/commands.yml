@@ -1,0 +1,198 @@
+# HyperFactions Commands Configuration
+# Server owners can customize command aliases, permissions, and usage messages.
+# This file is reloaded on plugin reload (or via /f reload commands).
+
+# General Format:
+# command_name:
+#   alias: [comma-separated aliases]
+#   permission: required permission node
+#   usage: usage message (shown on wrong usage)
+#   description: description shown in help
+
+# ============================================================================
+# FACTION COMMANDS
+# ============================================================================
+
+f:
+  alias: "faction"
+  permission: "hyperfactions.factions"
+  usage: "/f <subcommand>"
+  description: "Main faction command menu"
+
+f create:
+  alias: "new"
+  permission: "hyperfactions.faction.create"
+  usage: "/f create <name>"
+  description: "Create a new faction with the given name"
+
+f disband:
+  alias: "delete"
+  permission: "hyperfactions.faction.disband"
+  usage: "/f disband"
+  description: "Disband your faction"
+
+f claim:
+  permission: "hyperfactions.claim"
+  usage: "/f claim"
+  description: "Claim the current chunk for your faction"
+
+f unclaim:
+  permission: "hyperfactions.claim"
+  usage: "/f unclaim"
+  description: "Unclaim the current chunk"
+
+f unclaimall:
+  permission: "hyperfactions.claim.all"
+  usage: "/f unclaimall"
+  description: "Unclaim all chunks owned by your faction"
+
+f home:
+  alias: "h"
+  permission: "hyperfactions.home"
+  usage: "/f home [index]"
+  description: "Teleport to your faction home"
+
+f warp:
+  permission: "hyperfactions.warp"
+  usage: "/f warp <name>"
+  description: "Teleport to a faction warp"
+
+f setwarp:
+  permission: "hyperfactions.warp.set"
+  usage: "/f setwarp <name>"
+  description: "Set a faction warp at your current location"
+
+f power:
+  permission: "hyperfactions.power"
+  usage: "/f power"
+  description: "Check your current power and faction power"
+
+f top:
+  alias: "leaderboard"
+  permission: "hyperfactions.leaderboard"
+  usage: "/f top"
+  description: "View the server leaderboard"
+
+f upgrades:
+  permission: "hyperfactions.upgrades"
+  usage: "/f upgrades"
+  description: "View available upgrades for your faction"
+
+f upgrade:
+  permission: "hyperfactions.upgrade.purchase"
+  usage: "/f upgrade <type>"
+  description: "Purchase an upgrade for your faction"
+
+f quests:
+  permission: "hyperfactions.quests"
+  usage: "/f quests"
+  description: "View your active quests"
+
+f quest:
+  permission: "hyperfactions.quest"
+  usage: "/f quest <objective>"
+  description: "Check quest progress"
+
+# ============================================================================
+# CHAT COMMANDS
+# ============================================================================
+
+f chat:
+  alias: "chat"
+  permission: "hyperfactions.chat"
+  usage: "/f chat <channel>"
+  description: "Change chat channel"
+
+f list:
+  alias: "factions"
+  permission: "hyperfactions.list"
+  usage: "/f list"
+  description: "List all factions"
+
+f members:
+  permission: "hyperfactions.members"
+  usage: "/f members"
+  description: "List faction members"
+
+f info:
+  permission: "hyperfactions.info"
+  usage: "/f info"
+  description: "Show faction information"
+
+# ============================================================================
+# ECONOMY COMMANDS
+# ============================================================================
+
+f bank:
+  permission: "hyperfactions.bank"
+  usage: "/f bank"
+  description: "Check faction bank balance"
+
+f deposit:
+  alias: "put"
+  permission: "hyperfactions.economy.deposit"
+  usage: "/f deposit <amount>"
+  description: "Deposit money into faction bank"
+
+f withdraw:
+  alias: "take"
+  permission: "hyperfactions.economy.withdraw"
+  usage: "/f withdraw <amount>"
+  description: "Withdraw money from faction bank"
+
+# ============================================================================
+# WAR COMMANDS
+# ============================================================================
+
+f war:
+  permission: "hyperfactions.war"
+  usage: "/f war <faction>"
+  description: "Declare war on another faction"
+
+f siege:
+  permission: "hyperfactions.siege"
+  usage: "/f siege"
+  description: "Start a siege on an enemy faction's shield"
+
+f shield:
+  permission: "hyperfactions.shield"
+  usage: "/f shield [buy]"
+  description: "Purchase or manage faction shields"
+
+# ============================================================================
+# ADMIN COMMANDS
+# ============================================================================
+
+f admin:
+  permission: "hyperfactions.admin"
+  usage: "/f admin <command>"
+  description: "Admin commands (owner only)"
+
+f reload:
+  permission: "hyperfactions.reload"
+  usage: "/f reload"
+  description: "Reload plugin configuration"
+
+f debug:
+  permission: "hyperfactions.debug"
+  usage: "/f debug"
+  description: "Toggle debug mode (owner only)"
+
+f version:
+  permission: "hyperfactions.version"
+  usage: "/f version"
+  description: "Show plugin version and information"
+
+# ============================================================================
+# CHANNEL COMMANDS
+# ============================================================================
+
+f channel:
+  permission: "hyperfactions.channel"
+  usage: "/f channel <set/remove/list>"
+  description: "Manage chat channels"
+
+f spy:
+  permission: "hyperfactions.spy"
+  usage: "/f spy <on/off>"
+  description: "Toggle spy mode for your faction"

@@ -1,0 +1,110 @@
+# Fabric Version Configuration Matrix
+# Generated for HyperFactions multi-version support
+
+[[versions]]
+version = "1.16.5"
+minecraft = "1.16.5"
+fabric_api = "0.34.0+1.16.5"
+loom = "1.4.5"
+gradle = "7.3.3"
+jvm = "8"
+yarn = "1.16.5"
+
+[[versions]]
+version = "1.17.1"
+minecraft = "1.17.1"
+fabric_api = "0.34.0+1.17.1"
+loom = "1.4.5"
+gradle = "7.3.3"
+jvm = "11"
+yarn = "1.17.1"
+
+[[versions]]
+version = "1.18.2"
+minecraft = "1.18.2"
+fabric_api = "0.34.0+1.18.2"
+loom = "1.4.5"
+gradle = "7.3.3"
+jvm = "11"
+yarn = "1.18.2"
+
+[[versions]]
+version = "1.19.2"
+minecraft = "1.19.2"
+fabric_api = "0.34.0+1.19.2"
+loom = "1.4.5"
+gradle = "7.3.3"
+jvm = "11"
+yarn = "1.19.2"
+
+[[versions]]
+version = "1.19.4"
+minecraft = "1.19.4"
+fabric_api = "0.34.0+1.19.4"
+loom = "1.4.5"
+gradle = "7.3.3"
+jvm = "11"
+yarn = "1.19.4"
+
+[[versions]]
+version = "1.20.1"
+minecraft = "1.20.1"
+fabric_api = "0.35.0+1.20.1"
+loom = "1.4.5"
+gradle = "7.3.3"
+jvm = "11"
+yarn = "1.20.1"
+
+[[versions]]
+version = "1.20.4+1.20.5"
+minecraft = "1.20.4"
+fabric_api = "0.35.0+1.20.4"
+loom = "1.4.5"
+gradle = "7.3.3"
+jvm = "11"
+yarn = "1.20.4"
+
+[[versions]]
+version = "1.21.1"
+minecraft = "1.21.1"
+fabric_api = "0.35.0+1.21.1"
+loom = "1.5.0"
+gradle = "7.6.3"
+jvm = "21"
+yarn = "1.21.1"
+
+[[versions]]
+version = "1.21.3"
+minecraft = "1.21.3"
+fabric_api = "0.35.0+1.21.3"
+loom = "1.5.0"
+gradle = "7.6.3"
+jvm = "21"
+yarn = "1.21.3"
+
+[[versions]]
+version = "1.21.4"
+minecraft = "1.21.4"
+fabric_api = "0.35.0+1.21.4"
+loom = "1.5.0"
+gradle = "7.6.3"
+jvm = "21"
+yarn = "1.21.4"
+
+[[versions]]
+version = "1.21.5"
+minecraft = "1.21.5"
+fabric_api = "0.35.0+1.21.5"
+loom = "1.5.0"
+gradle = "7.6.3"
+jvm = "21"
+yarn = "1.21.5"
+
+[[versions]]
+version = "26.3"
+minecraft = "26.3.x"
+fabric_api = "0.169.0+26.3"
+loom = "1.19.7"
+gradle = "9.8.2"
+jvm = "25"
+yarn = "official_mojang_mappings"
