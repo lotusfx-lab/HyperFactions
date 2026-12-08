@@ -94,23 +94,54 @@ public class BukkitPlatform implements Platform {
 
     @Override
     public void registerCommand(String name, CommandExecutor executor, String... aliases) {
-        // Register command via Bukkit command map (reflection for Spigot 1.8.8 compatibility)
+        // Build a handler closure shared by existing + freshly-registered commands
+        final CommandExecutor exec = executor;
+        org.bukkit.command.CommandExecutor bukkitExecutor = new org.bukkit.command.CommandExecutor() {
+            @Override
+            public boolean onCommand(CommandSender sender, org.bukkit.command.Command cmd, String label, String[] args) {
+                CommandSource source = sender instanceof Player
+                        ? new BukkitPlatformPlayer((Player) sender)
+                        : new BukkitConsoleSource(sender);
+                return exec.execute(source, label, args);
+            }
+        };
+
+        // 1. Prefer plugin.yml-declared commands (Bukkit auto-registers them at startup)
+        if (plugin instanceof org.bukkit.plugin.java.JavaPlugin) {
+            org.bukkit.command.PluginCommand existing =
+                    ((org.bukkit.plugin.java.JavaPlugin) plugin).getCommand(name);
+            if (existing != null) {
+                existing.setExecutor(bukkitExecutor);
+                // merge aliases
+                if (aliases != null && aliases.length > 0) {
+                    java.util.List<String> merged = new java.util.ArrayList<String>();
+                    if (existing.getAliases() != null) merged.addAll(existing.getAliases());
+                    for (String a : aliases) {
+                        if (a != null && !a.isEmpty() && !merged.contains(a)) merged.add(a);
+                    }
+                    existing.setAliases(merged);
+                }
+                return;
+            }
+        }
+
+        // 2. Register a fresh command into Bukkit's command map (reflection for Spigot 1.8.8)
         try {
-            // Get command map via reflection
             java.lang.reflect.Field commandMapField = Bukkit.getPluginManager().getClass().getDeclaredField("commandMap");
             commandMapField.setAccessible(true);
             org.bukkit.command.CommandMap commandMap = (org.bukkit.command.CommandMap) commandMapField.get(Bukkit.getPluginManager());
-            
-            org.bukkit.command.Command command = new org.bukkit.command.Command(name, "HyperFactions command", "/" + name, java.util.Arrays.asList(aliases)) {
+
+            org.bukkit.command.Command command = new org.bukkit.command.Command(name, "HyperFactions command", "/" + name,
+                    java.util.Arrays.asList(aliases == null ? new String[0] : aliases)) {
                 @Override
                 public boolean execute(CommandSender sender, String label, String[] args) {
                     CommandSource source = sender instanceof Player
                             ? new BukkitPlatformPlayer((Player) sender)
                             : new BukkitConsoleSource(sender);
-                    return executor.execute(source, label, args);
+                    return exec.execute(source, label, args);
                 }
             };
-            
+
             commandMap.register(plugin.getName(), command);
         } catch (Exception e) {
             plugin.getLogger().warning("Could not register command '" + name + "': " + e.getMessage());
