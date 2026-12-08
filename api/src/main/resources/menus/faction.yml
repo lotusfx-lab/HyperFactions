@@ -1,0 +1,43 @@
+faction:
+  title: "<dark_green>Faction</dark_green>"
+  rows: 3
+  fill-empty: true
+  items:
+    - slot: 4
+      material: "NAME_TAG"
+      name: "<green>Information</green>"
+      lore:
+        - "<gray>Show faction information</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f show"
+    - slot: 11
+      material: "PLAYER_HEAD"
+      name: "<aqua>Members</aqua>"
+      lore:
+        - "<gray>Online: <white>%hyperfactions_online%</white></gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f members"
+    - slot: 13
+      material: "GOLD_INGOT"
+      name: "<gold>Bank</gold>"
+      lore:
+        - "<gray>Deposit or withdraw</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f bank"
+    - slot: 15
+      material: "ENDER_PEARL"
+      name: "<light_purple>Warps</light_purple>"
+      lore:
+        - "<gray>Faction teleports</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f warps"
+    - slot: 22
+      material: "ARROW"
+      name: "<yellow>Back</yellow>"
+      lore: []
+      actions:
+        - type: "BACK"

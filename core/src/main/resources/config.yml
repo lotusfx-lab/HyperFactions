@@ -1,0 +1,233 @@
+config:
+  # General settings
+  general:
+    # Plugin version (auto-updated during build)
+    version: "dev"
+    
+    # Debug mode - enables extra logging
+    debug: false
+    
+    # Enable/disable all plugin features
+    features:
+      quests: true
+      upgrades: true
+      wars: true
+      sieges: true
+      shields: true
+      homes: true
+      warps: true
+      chat: true
+      bank: true
+      claims: true
+      taxes: false
+      leaderboards: true
+    
+    # Maximum limits
+    limits:
+      max-factions: 1000
+      max-claims-per-faction: 200
+      max-warps-per-faction: 10
+      max-homes-per-faction: 5
+      max-active-quests: 5
+      max-upgrade-level: 5
+    
+    # Money/currency settings
+    economy:
+      currency-name: "&6§l$"
+      starting-balance: 0
+      tax-rate: 0.1
+      warp-cost:
+        amount: 100
+        currency: "MONEY"
+    
+    # Chat settings
+    chat:
+      enabled: true
+      global-format: "<gray>[G]</gray> <white>%player%</white><gray>:</gray> <white>%message%</white>"
+      local-radius: 100
+      spy-permission: "hyperfactions.chat.spy"
+      channels:
+        - "global"
+        - "local"
+        - "faction"
+        - "ally"
+        - "truce"
+    
+    # Claim settings
+    claims:
+      auto-claim-radius: 1
+      auto-claim-max: 5
+      max-claims: 200
+      power-per-member: 10
+      power-per-leader: 50
+      power-decay-rate: 0.1
+      decay-ticks: 600
+    
+    # War settings
+    wars:
+      enabled: true
+      declare-cost:
+        amount: 10000
+        currency: "MONEY"
+      duration-hours: 168
+      break-shield-on-war: true
+      siege-enabled: true
+      siege-progress-per-second: 0.5
+      siege-duration-minutes: 30
+    
+    # Shield settings
+    shields:
+      enabled: true
+      max-hours: 72
+      purchase-cost:
+        amount: 5000
+        currency: "MONEY"
+      purchase-hours: 24
+      
+    # Home settings
+    factions:
+      base-homes: 2
+      home-warmup-seconds: 20
+      home-cooldown-seconds: 300
+      home-max-distance: 5000
+      
+    # Warp settings
+    warp-warmup-seconds: 20
+    warp-cooldown-seconds: 300
+    warp-max-distance: 5000
+    
+    # Quest settings
+    quests:
+      max-active: 5
+      default-cooldown: 300
+    
+    # Upgrade settings
+    upgrades:
+      max-level: 5
+      
+    # Leaderboard settings
+    leaderboards:
+      default-type: "power"
+      max-entries: 10
+    
+    # GUI settings
+    gui:
+      default-menu: "main"
+      rows: 3
+      items:
+        - type: "ITEM"
+          material: "GRAY_STAINED_GLASS_PANE"
+          name: " "
+    
+    # Permissions settings
+    permissions:
+      # Required roles for various actions
+      required-for:
+        create: "LEADER"
+        disband: "LEADER"
+        rename: "LEADER"
+        tag: "OFFICER"
+        desc: "OFFICER"
+        motd: "OFFICER"
+        open: "OFFICER"
+        invite: "OFFICER"
+        join: "MEMBER"
+        leave: "MEMBER"
+        kick: "OFFICER"
+        promote: "LEADER"
+        demote: "LEADER"
+        transfer: "LEADER"
+        ban: "LEADER"
+        unban: "LEADER"
+        info: "MEMBER"
+        list: "MEMBER"
+        members: "MEMBER"
+        claim: "MEMBER"
+        unclaim: "MEMBER"
+        unclaimall: "MEMBER"
+        autoclaim: "MEMBER"
+        map: "MEMBER"
+        power: "MEMBER"
+        sethome: "OFFICER"
+        home: "MEMBER"
+        delhome: "OFFICER"
+        homes: "MEMBER"
+        setwarp: "OFFICER"
+        warp: "MEMBER"
+        delwarp: "OFFICER"
+        warps: "MEMBER"
+        bank: "MEMBER"
+        deposit: "MEMBER"
+        withdraw: "OFFICER"
+        ally: "OFFICER"
+        truce: "OFFICER"
+        enemy: "OFFICER"
+        neutral: "OFFICER"
+        chat: "MEMBER"
+        quests: "MEMBER"
+        quest: "MEMBER"
+        upgrades: "MEMBER"
+        upgrade: "MEMBER"
+        war: "LEADER"
+        siege: "OFFICER"
+        shield: "OFFICER"
+        top: "MEMBER"
+        lang: "MEMBER"
+        gui: "MEMBER"
+        chest: "MEMBER"
+        admin: "ADMIN"
+        
+    # Action map - maps command actions to minimum required roles
+    action-map:
+      create: "LEADER"
+      disband: "LEADER"
+      rename: "LEADER"
+      tag: "OFFICER"
+      desc: "OFFICER"
+      motd: "OFFICER"
+      open: "OFFICER"
+      invite: "OFFICER"
+      join: "MEMBER"
+      leave: "MEMBER"
+      kick: "OFFICER"
+      promote: "LEADER"
+      demote: "LEADER"
+      transfer: "LEADER"
+      ban: "LEADER"
+      unban: "LEADER"
+      info: "MEMBER"
+      list: "MEMBER"
+      members: "MEMBER"
+      claim: "MEMBER"
+      unclaim: "MEMBER"
+      unclaimall: "MEMBER"
+      autoclaim: "MEMBER"
+      map: "MEMBER"
+      power: "MEMBER"
+      sethome: "OFFICER"
+      home: "MEMBER"
+      delhome: "OFFICER"
+      homes: "MEMBER"
+      setwarp: "OFFICER"
+      warp: "MEMBER"
+      delwarp: "OFFICER"
+      warps: "MEMBER"
+      bank: "MEMBER"
+      deposit: "MEMBER"
+      withdraw: "OFFICER"
+      ally: "OFFICER"
+      truce: "OFFICER"
+      enemy: "OFFICER"
+      neutral: "OFFICER"
+      chat: "MEMBER"
+      quests: "MEMBER"
+      quest: "MEMBER"
+      upgrades: "MEMBER"
+      upgrade: "MEMBER"
+      war: "LEADER"
+      siege: "OFFICER"
+      shield: "OFFICER"
+      top: "MEMBER"
+      lang: "MEMBER"
+      gui: "MEMBER"
+      chest: "MEMBER"

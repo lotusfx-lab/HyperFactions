@@ -1,0 +1,35 @@
+claims:
+  title: "<dark_green>Territory</dark_green>"
+  rows: 3
+  fill-empty: true
+  items:
+    - slot: 10
+      material: "GRASS_BLOCK"
+      name: "<green>Claim chunk</green>"
+      lore:
+        - "<gray>Claim the chunk you stand in</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f claim"
+    - slot: 12
+      material: "MAP"
+      name: "<gold>Map</gold>"
+      lore:
+        - "<gray>Show nearby territory</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f map"
+    - slot: 14
+      material: "IRON_SHOVEL"
+      name: "<red>Unclaim</red>"
+      lore:
+        - "<gray>Release this chunk</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f unclaim"
+    - slot: 22
+      material: "ARROW"
+      name: "<yellow>Back</yellow>"
+      lore: []
+      actions:
+        - type: "BACK"

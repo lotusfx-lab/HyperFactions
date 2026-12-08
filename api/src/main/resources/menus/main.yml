@@ -1,0 +1,123 @@
+main:
+  title: "<gold>Hyper Factions</gold>"
+  rows: 3
+  fill-empty: true
+  items:
+    - slot: 10
+      material: "PLAYER_HEAD"
+      name: "<green>%player%</green>"
+      lore:
+        - "<gray>Faction: <white>%hyperfactions_faction%</white></gray>"
+      actions:
+        - type: "OPEN"
+          value: "faction"
+    - slot: 12
+      material: "GRASS_BLOCK"
+      name: "<green>Territory</green>"
+      lore:
+        - "<gray>Claims: <white>%hyperfactions_claims%</white></gray>"
+      actions:
+        - type: "OPEN"
+          value: "claims"
+    - slot: 14
+      material: "WRITABLE_BOOK"
+      name: "<gold>Quests</gold>"
+      lore:
+        - "<gray>View faction quests</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f quests"
+    - slot: 16
+      material: "EXPERIENCE_BOTTLE"
+      name: "<aqua>Upgrades</aqua>"
+      lore:
+        - "<gray>Spend faction money</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f upgrades"
+    - slot: 22
+      material: "BARRIER"
+      name: "<red>Close</red>"
+      lore: []
+      actions:
+        - type: "CLOSE"
+  
+faction:
+  title: "<dark_green>Faction</dark_green>"
+  rows: 3
+  fill-empty: true
+  items:
+    - slot: 4
+      material: "NAME_TAG"
+      name: "<green>Information</green>"
+      lore:
+        - "<gray>Show faction information</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f show"
+    - slot: 11
+      material: "PLAYER_HEAD"
+      name: "<aqua>Members</aqua>"
+      lore:
+        - "<gray>Online: <white>%hyperfactions_online%</white></gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f members"
+    - slot: 13
+      material: "GOLD_INGOT"
+      name: "<gold>Bank</gold>"
+      lore:
+        - "<gray>Deposit or withdraw</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f bank"
+    - slot: 15
+      material: "ENDER_PEARL"
+      name: "<light_purple>Warps</light_purple>"
+      lore:
+        - "<gray>Faction teleports</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f warps"
+    - slot: 22
+      material: "ARROW"
+      name: "<yellow>Back</yellow>"
+      lore: []
+      actions:
+        - type: "BACK"
+  
+claims:
+  title: "<dark_green>Territory</dark_green>"
+  rows: 3
+  fill-empty: true
+  items:
+    - slot: 10
+      material: "GRASS_BLOCK"
+      name: "<green>Claim chunk</green>"
+      lore:
+        - "<gray>Claim the chunk you stand in</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f claim"
+    - slot: 12
+      material: "MAP"
+      name: "<gold>Map</gold>"
+      lore:
+        - "<gray>Show nearby territory</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f map"
+    - slot: 14
+      material: "IRON_SHOVEL"
+      name: "<red>Unclaim</red>"
+      lore:
+        - "<gray>Release this chunk</gray>"
+      actions:
+        - type: "COMMAND"
+          value: "f unclaim"
+    - slot: 22
+      material: "ARROW"
+      name: "<yellow>Back</yellow>"
+      lore: []
+      actions:
+        - type: "BACK"

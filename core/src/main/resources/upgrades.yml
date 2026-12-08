@@ -1,0 +1,100 @@
+upgrades:
+  enabled: true
+  
+  # Upgrade definitions - each upgrade has a unique ID
+  definitions:
+    member_slots:
+      id: "member_slots"
+      name: "Member Slots"
+      icon: "PLAYER_HEAD"
+      description: "Raise the faction member cap."
+      max-level: 5
+      base-cost:
+        amount: 2500
+        currency: "MONEY"
+      cost-multiplier:
+        amount: 1.6
+        currency: "MONEY"
+      required-level: 1
+      effects:
+        max-members: 5
+    
+    claim_power:
+      id: "claim_power"
+      name: "Claim Power"
+      icon: "GRASS_BLOCK"
+      description: "Extra claim headroom."
+      max-level: 5
+      base-cost:
+        amount: 4000
+        currency: "MONEY"
+      cost-multiplier:
+        amount: 1.7
+        currency: "MONEY"
+      required-level: 1
+      effects:
+        max-claims: 10
+    
+    war_room:
+      id: "war_room"
+      name: "War Room"
+      icon: "IRON_SWORD"
+      description: "Bonus power while at war."
+      max-level: 3
+      base-cost:
+        amount: 6000
+        currency: "MONEY"
+      cost-multiplier:
+        amount: 1.8
+        currency: "MONEY"
+      required-level: 1
+      effects:
+        power-bonus: 2
+    
+    treasury:
+      id: "treasury"
+      name: "Treasury"
+      icon: "GOLD_INGOT"
+      description: "Extra bank interest."
+      max-level: 3
+      base-cost:
+        amount: 8000
+        currency: "MONEY"
+      cost-multiplier:
+        amount: 1.8
+        currency: "MONEY"
+      required-level: 1
+      effects:
+        bank-interest: 0.01
+    
+    warp_slots:
+      id: "warp_slots"
+      name: "Warp Slots"
+      icon: "ENDER_PEARL"
+      description: "Additional faction warps."
+      max-level: 4
+      base-cost:
+        amount: 5000
+        currency: "MONEY"
+      cost-multiplier:
+        amount: 1.5
+        currency: "MONEY"
+      required-level: 1
+      effects:
+        warp-slots: 1
+    
+    home_slots:
+      id: "home_slots"
+      name: "Home Slots"
+      icon: "RED_BED"
+      description: "Additional faction homes."
+      max-level: 2
+      base-cost:
+        amount: 6000
+        currency: "MONEY"
+      cost-multiplier:
+        amount: 1.5
+        currency: "MONEY"
+      required-level: 1
+      effects:
+        home-slots: 1

@@ -1,0 +1,170 @@
+quests:
+  enabled: true
+  
+  # Maximum number of active quests per player/faction
+  max-active: 5
+  
+  # Cooldown between completing and claiming rewards (in seconds)
+  default-cooldown: 300
+  
+  # Reward types available
+  reward-types:
+    - MONEY
+    - XP
+    - FACTION_POWER
+    - QUEST_POINTS
+    - ITEM
+    - COMMAND
+  
+  # Quest categories for filtering
+  categories:
+    - general
+    - faction
+    - gathering
+    - combat
+    - building
+    - social
+  
+  # Default quest definitions
+  definitions:
+    first_claim:
+      name: "Homestead"
+      category: "faction"
+      scope: "FACTION"
+      icon: "GRASS_BLOCK"
+      description: "Claim your first chunk of land."
+      repeatable: false
+      cooldown-seconds: 0
+      required-level: 1
+      objectives:
+        - type: "CLAIM_CHUNK"
+          target: "*"
+          amount: 1
+          description: "Claim 1 chunk"
+      rewards:
+        - type: "MONEY"
+          money: 250
+          value: ""
+          amount: 0
+        - type: "QUEST_POINTS"
+          amount: 5
+          value: ""
+    
+    miner:
+      name: "Deep Miner"
+      category: "gathering"
+      scope: "PLAYER"
+      icon: "IRON_PICKAXE"
+      description: "Mine stone and cobblestone for the faction."
+      repeatable: true
+      cooldown-seconds: 3600
+      required-level: 1
+      objectives:
+        - type: "MINE_BLOCK"
+          target: "STONE"
+          amount: 64
+          description: "Mine 64 stone"
+      rewards:
+        - type: "MONEY"
+          money: 150
+          value: ""
+          amount: 0
+        - type: "XP"
+          amount: 30
+          value: ""
+    
+    hunter:
+      name: "Monster Hunter"
+      category: "combat"
+      scope: "PLAYER"
+      icon: "BOW"
+      description: "Clear hostile mobs around your territory."
+      repeatable: true
+      cooldown-seconds: 1800
+      required-level: 1
+      objectives:
+        - type: "KILL_MOB"
+          target: "ZOMBIE"
+          amount: 10
+          description: "Kill 10 zombies"
+        - type: "KILL_MOB"
+          target: "SKELETON"
+          amount: 10
+          description: "Kill 10 skeletons"
+      rewards:
+        - type: "MONEY"
+          money: 200
+          value: ""
+          amount: 0
+        - type: "XP"
+          amount: 50
+          value: ""
+    
+    builder:
+      name: "Master Builder"
+      category: "building"
+      scope: "PLAYER"
+      icon: "BRICKS"
+      description: "Place blocks to improve your faction home."
+      repeatable: false
+      cooldown-seconds: 0
+      required-level: 1
+      objectives:
+        - type: "PLACE_BLOCK"
+          target: "*"
+          amount: 128
+          description: "Place 128 blocks"
+      rewards:
+        - type: "MONEY"
+          money: 300
+          value: ""
+          amount: 0
+        - type: "QUEST_POINTS"
+          amount: 10
+          value: ""
+    
+    war_hero:
+      name: "War Hero"
+      category: "faction"
+      scope: "FACTION"
+      icon: "IRON_SWORD"
+      description: "Win a war for your faction."
+      repeatable: false
+      cooldown-seconds: 0
+      required-level: 1
+      objectives:
+        - type: "WIN_WAR"
+          target: "*"
+          amount: 1
+          description: "Win 1 war"
+      rewards:
+        - type: "MONEY"
+          money: 1000
+          value: ""
+          amount: 0
+        - type: "FACTION_POWER"
+          amount: 2
+          value: ""
+    
+    diplomat:
+      name: "Diplomat"
+      category: "social"
+      scope: "FACTION"
+      icon: "WRITABLE_BOOK"
+      description: "Recruit a new member to your faction."
+      repeatable: false
+      cooldown-seconds: 0
+      required-level: 1
+      objectives:
+        - type: "RECRUIT_MEMBER"
+          target: "*"
+          amount: 1
+          description: "Recruit 1 member"
+      rewards:
+        - type: "MONEY"
+          money: 500
+          value: ""
+          amount: 0
+        - type: "QUEST_POINTS"
+          amount: 15
+          value: ""
