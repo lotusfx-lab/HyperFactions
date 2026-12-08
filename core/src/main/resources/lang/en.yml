@@ -1,0 +1,74 @@
+# English language (built-in fallback)
+admin:
+  reloaded: "<green>Configuration reloaded.</green>"
+  saved: "<green>Saved.</green>"
+  version: "<gold>HyperFactions</gold> <gray>v</gray><white>%version%</white>"
+
+bank:
+  balance: "<gray>Faction bank:</gray> <gold>%amount%</gold>"
+  deposited: "<green>Deposited</green> <gold>%amount%</gold> <green>into faction bank.</green>"
+  withdrew: "<green>Withdrew</green> <gold>%amount%</gold> <green>from faction bank.</green>"
+
+chat:
+  channel: "<gray>Chat channel set to</gray> <aqua>%channel%</aqua>."
+  no-faction: "<red>You are not in a faction.</red>"
+
+chest:
+  contents: "<gray>Faction chest contents.</gray>"
+  empty: "<gray>Faction chest is empty.</gray>"
+
+claim:
+  success: "<green>Chunk claimed.</green>"
+  unclaimed-all: "<green>All your claims were unclaimed.</green>"
+
+command:
+  invalid-amount: "<red>Invalid amount.</red>"
+  no-permission: "<red>You don't have permission.</red>"
+  player-only: "<red>Only players can use this command.</red>"
+  unknown: "<red>Unknown command. Try /f help.</red>"
+  usage: "<yellow>Usage:</yellow> <gray>%usage%</gray>"
+
+faction:
+  created: "<green>Faction <aqua>%name%</aqua> created.</green>"
+  invite-received: "<green>You received an invite to <aqua>%faction%</aqua>.</green>"
+  motd: "<gold>%faction%</gold> <gray>MOTD:</gray> <white>%motd%</white>"
+
+gui:
+  unknown: "<red>Unknown menu.</red>"
+
+home:
+  teleported: "<green>Teleported home.</green>"
+  warmup: "<yellow>Teleporting in %seconds%s...</yellow>"
+
+language:
+  unknown: "<red>Unknown language <aqua>%language%</aqua>.</red>"
+
+map:
+  header: "<gold>Faction map</gold> <gray>- your chunk +</gray> <aqua>claims</aqua>"
+
+power:
+  info: "<gray>Power:</gray> <aqua>%power%</aqua><gray>/</gray><aqua>%max%</aqua> <gray>Faction:</gray> <aqua>%faction_power%</aqua>"
+
+quest:
+  claimed: "<green>Rewards claimed for <aqua>%quest%</aqua>.</green>"
+  completed: "<green>Quest <aqua>%quest%</aqua> completed!</green>"
+
+result:
+  error: "<red>Something went wrong.</red>"
+  no_faction: "<red>You are not in a faction.</red>"
+  no_permission: "<red>You don't have permission.</red>"
+  target_not_found: "<red>Target not found.</red>"
+
+shield:
+  active: "<green>Shield active</green> <gray>(%hours%h remaining).</gray>"
+  inactive: "<red>No shield active.</red>"
+
+siege:
+  info: "<gold>Siege</gold> <gray>in progress</gray> <aqua>%progress%</aqua><gray>/</gray><aqua>%required%</aqua>"
+
+upgrade:
+  purchased: "<green>Purchased upgrade <aqua>%upgrade%</aqua>.</green>"
+
+warp:
+  teleported: "<green>Teleported to warp <aqua>%warp%</aqua>.</green>"
+  warmup: "<yellow>Warping in %seconds%s...</yellow>"

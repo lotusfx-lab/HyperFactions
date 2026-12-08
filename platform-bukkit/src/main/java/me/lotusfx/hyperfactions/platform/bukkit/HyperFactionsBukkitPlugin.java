@@ -93,6 +93,27 @@ public class HyperFactionsBukkitPlugin {
             plugin.getLogger().warning("Event listener registration failed: " + e.getMessage());
         }
 
+        // ---- Full core service wiring + complete command dispatcher ----
+        if (storage != null && platform != null) {
+            try {
+                me.lotusfx.hyperfactions.api.event.EventBus bus = eventBusField;
+                if (bus == null) {
+                    bus = new me.lotusfx.hyperfactions.core.event.EventBusImpl(plugin.getLogger());
+                    eventBusField = bus;
+                }
+                final JavaPlugin p = plugin;
+                java.util.concurrent.Executor executor = runnable ->
+                        p.getServer().getScheduler().runTaskAsynchronously(p, runnable);
+
+                String version = plugin.getDescription().getVersion();
+                CorePluginWiring.wire(platform, storage, bus,
+                        plugin.getDataFolder().toPath(), version, executor, plugin.getLogger());
+            } catch (Exception e) {
+                plugin.getLogger().severe("Core service wiring failed: " + e.getMessage());
+                e.printStackTrace();
+            }
+        }
+
         // Initialize storage from config.yml 'database' section
         try {
             storage = createStorage(plugin);
@@ -107,6 +128,11 @@ public class HyperFactionsBukkitPlugin {
 
     public static void disable(JavaPlugin plugin) {
         plugin.getLogger().info("HyperFactions shutting down...");
+        try {
+            me.lotusfx.hyperfactions.api.HyperFactions api = CorePluginWiring.getApi();
+            if (api != null) me.lotusfx.hyperfactions.api.HyperFactionsProvider.uninstall(api);
+        } catch (Exception ignored) {
+        }
         if (storage != null) {
             try {
                 storage.close().join();
@@ -168,6 +194,13 @@ public class HyperFactionsBukkitPlugin {
             }
         } catch (Exception e) {
             plugin.getLogger().warning("Config update check on reload failed: " + e.getMessage());
+        }
+
+        // Reload full core Settings snapshot + push into all services
+        try {
+            CorePluginWiring.reloadCoreSettings(plugin.getDataFolder().toPath(), plugin.getLogger());
+        } catch (Exception e) {
+            plugin.getLogger().warning("Core settings reload failed: " + e.getMessage());
         }
 
         // Re-check for plugin updates if enabled (one-shot for this reload)

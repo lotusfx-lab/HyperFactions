@@ -175,6 +175,330 @@ public class BukkitEventListeners implements Listener {
     }
 
     // ------------------------------------------------------------------
+    // Power + Quests
+    // ------------------------------------------------------------------
+
+    @EventHandler
+    public void onPlayerDeath(org.bukkit.event.entity.PlayerDeathEvent event) {
+        Player victimBukkit = event.getEntity();
+        Player killerBukkit = victimBukkit.getKiller();
+
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null) return;
+
+        PlatformPlayer victim = new BukkitPlatformPlayer(victimBukkit);
+        PlatformPlayer killer = killerBukkit == null ? null : new BukkitPlatformPlayer(killerBukkit);
+
+        // Power adjustments
+        try {
+            if (hf.getPower() != null) hf.getPower().onPlayerDeath(victim, killer);
+        } catch (Exception ignored) {
+        }
+
+        // Quests
+        try {
+            if (killer != null && hf.getQuests() != null) {
+                hf.getQuests().track(killer, me.lotusfx.hyperfactions.api.model.ObjectiveType.KILL_PLAYER,
+                        victimBukkit.getName(), 1);
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onMobDeath(org.bukkit.event.entity.EntityDeathEvent event) {
+        if (event instanceof org.bukkit.event.entity.PlayerDeathEvent) return; // player handled separately
+        if (event.getEntity() instanceof Player) return;
+        if (event.getEntity().getKiller() == null) return;
+
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getQuests() == null) return;
+
+        PlatformPlayer killer = new BukkitPlatformPlayer(event.getEntity().getKiller());
+        String target = event.getEntity().getType().name();
+
+        try {
+            hf.getQuests().track(killer, me.lotusfx.hyperfactions.api.model.ObjectiveType.KILL_MOB, target, 1);
+        } catch (Exception ignored) {
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBlockBreakQuest(BlockBreakEvent event) {
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getQuests() == null) return;
+        if (event.isCancelled()) return;
+
+        PlatformPlayer player = new BukkitPlatformPlayer(event.getPlayer());
+        String target = event.getBlock().getType().name();
+
+        try {
+            hf.getQuests().track(player, me.lotusfx.hyperfactions.api.model.ObjectiveType.MINE_BLOCK, target, 1);
+        } catch (Exception ignored) {
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onBlockPlaceQuest(BlockPlaceEvent event) {
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getQuests() == null) return;
+
+        PlatformPlayer player = new BukkitPlatformPlayer(event.getPlayer());
+        String target = event.getBlock().getType().name();
+
+        try {
+            hf.getQuests().track(player, me.lotusfx.hyperfactions.api.model.ObjectiveType.PLACE_BLOCK, target, 1);
+        } catch (Exception ignored) {
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCraftItem(org.bukkit.event.inventory.CraftItemEvent event) {
+        if (!(event.getWhoClicked() instanceof Player)) return;
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getQuests() == null) return;
+
+        if (event.getCurrentItem() == null || event.getCurrentItem().getType() == Material.AIR) return;
+
+        PlatformPlayer player = new BukkitPlatformPlayer((Player) event.getWhoClicked());
+        String target = event.getCurrentItem().getType().name();
+        int amount = Math.max(1, event.getCurrentItem().getAmount());
+
+        try {
+            hf.getQuests().track(player, me.lotusfx.hyperfactions.api.model.ObjectiveType.CRAFT_ITEM, target, amount);
+        } catch (Exception ignored) {
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onFishItem(org.bukkit.event.player.PlayerFishEvent event) {
+        if (event.getState() != org.bukkit.event.player.PlayerFishEvent.State.CAUGHT_FISH) return;
+        if (event.getCaught() == null) return;
+        if (!(event.getCaught() instanceof org.bukkit.entity.Item)) return;
+
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getQuests() == null) return;
+
+        org.bukkit.inventory.ItemStack caughtItem = ((org.bukkit.entity.Item) event.getCaught()).getItemStack();
+        if (caughtItem == null || caughtItem.getType() == Material.AIR) return;
+
+        PlatformPlayer player = new BukkitPlatformPlayer(event.getPlayer());
+        String target = caughtItem.getType().name();
+        int amount = Math.max(1, caughtItem.getAmount());
+
+        try {
+            hf.getQuests().track(player, me.lotusfx.hyperfactions.api.model.ObjectiveType.FISH_ITEM, target, amount);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Travel-blocks quest tracking piggybacked on movement listener. */
+    public static void trackTravel(Player player, org.bukkit.Location from, org.bukkit.Location to) {
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getQuests() == null || player == null) return;
+        if (from == null || to == null) return;
+
+        // approximate distance in blocks
+        int dx = Math.abs(to.getBlockX() - from.getBlockX());
+        int dy = Math.abs(to.getBlockY() - from.getBlockY());
+        int dz = Math.abs(to.getBlockZ() - from.getBlockZ());
+        long distance = dx + dy + dz;
+        if (distance <= 0) return;
+
+        try {
+            hf.getQuests().track(new BukkitPlatformPlayer(player),
+                    me.lotusfx.hyperfactions.api.model.ObjectiveType.TRAVEL_BLOCKS, "", distance);
+        } catch (Exception ignored) {
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Explosions
+    // ------------------------------------------------------------------
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onEntityExplode(EntityExplodeEvent event) {
+        filterExplosion(event.getLocation(), event.blockList());
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBlockExplode(org.bukkit.event.block.BlockExplodeEvent event) {
+        filterExplosion(event.getBlock().getLocation(), event.blockList());
+    }
+
+    private void filterExplosion(org.bukkit.Location origin, java.util.List<Block> blocks) {
+        if (blocks == null || blocks.isEmpty()) return;
+
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getClaims() == null) return;
+
+        // Remove protected blocks in claimed chunks
+        blocks.removeIf(block -> !explosionAllowedAt(block));
+    }
+
+    private static boolean explosionAllowedAt(Block block) {
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getClaims() == null || block == null) return true;
+
+        org.bukkit.World world = block.getWorld();
+        if (world == null) return true;
+
+        ChunkKey key = ChunkKey.ofBlock(world.getName(), block.getX(), block.getZ());
+        java.util.Optional<me.lotusfx.hyperfactions.api.model.Claim> claimOpt = hf.getClaims().getClaim(key);
+        if (!claimOpt.isPresent()) return true; // wilderness
+
+        me.lotusfx.hyperfactions.api.model.Claim claim = claimOpt.get();
+        me.lotusfx.hyperfactions.api.model.FlagState flag = claim.getFlag(
+                me.lotusfx.hyperfactions.api.model.ClaimFlag.EXPLOSIONS);
+        return flag.resolvesTo(false); // default protected in claimed areas
+    }
+
+    // ------------------------------------------------------------------
+    // Fire spread
+    // ------------------------------------------------------------------
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFireSpread(org.bukkit.event.block.BlockSpreadEvent event) {
+        if (event.getSource() == null) return;
+
+        boolean sourceFire = event.getSource().getType() == Material.FIRE;
+        boolean newFire = event.getNewState() != null && event.getNewState().getType() == Material.FIRE;
+        if (!sourceFire && !newFire) return;
+
+        if (flagDenied(event.getBlock(), me.lotusfx.hyperfactions.api.model.ClaimFlag.FIRE_SPREAD)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFireBurn(org.bukkit.event.block.BlockBurnEvent event) {
+        if (flagDenied(event.getBlock(), me.lotusfx.hyperfactions.api.model.ClaimFlag.FIRE_SPREAD)) {
+            event.setCancelled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Mob griefing
+    // ------------------------------------------------------------------
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onMobGriefing(org.bukkit.event.entity.EntityChangeBlockEvent event) {
+        if (event.getEntity() instanceof Player) return; // player handled separately
+        if (flagDenied(event.getBlock(), me.lotusfx.hyperfactions.api.model.ClaimFlag.MOB_GRIEFING)) {
+            event.setCancelled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Spawning
+    // ------------------------------------------------------------------
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onCreatureSpawn(org.bukkit.event.entity.CreatureSpawnEvent event) {
+        org.bukkit.entity.LivingEntity entity = event.getEntity();
+        if (entity == null) return;
+
+        org.bukkit.Location loc = event.getLocation();
+        if (loc == null || loc.getWorld() == null) return;
+
+        ChunkKey key = ChunkKey.ofBlock(loc.getWorld().getName(), loc.getX(), loc.getZ());
+        me.lotusfx.hyperfactions.api.model.ClaimFlag flag;
+
+        if (entity instanceof org.bukkit.entity.Animals) {
+            flag = me.lotusfx.hyperfactions.api.model.ClaimFlag.ANIMAL_SPAWNING;
+        } else if (entity instanceof org.bukkit.entity.Monster) {
+            flag = me.lotusfx.hyperfactions.api.model.ClaimFlag.MONSTER_SPAWNING;
+        } else {
+            return;
+        }
+
+        if (flagDeniedAt(key, flag)) {
+            event.setCancelled(true);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Entry & Teleport
+    // ------------------------------------------------------------------
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPlayerMove(org.bukkit.event.player.PlayerMoveEvent event) {
+        org.bukkit.Location from = event.getFrom();
+        org.bukkit.Location to = event.getTo();
+        if (from == null || to == null) return;
+        if (from.getWorld() == null || to.getWorld() == null) return;
+
+        // Quest: travel blocks
+        trackTravel(event.getPlayer(), from, to);
+
+        ChunkKey fromKey = ChunkKey.ofBlock(from.getWorld().getName(), from.getX(), from.getZ());
+        ChunkKey toKey = ChunkKey.ofBlock(to.getWorld().getName(), to.getX(), to.getZ());
+        if (fromKey.equals(toKey)) return;
+
+        Player player = event.getPlayer();
+        if (player.isOp() || player.hasPermission("hyperfactions.admin")) return;
+
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getClaims() == null) return;
+
+        PlatformPlayer hfPlayer = new BukkitPlatformPlayer(player);
+        try {
+            if (!hf.getClaims().can(hfPlayer, toKey, ClaimAction.ENTRY)) {
+                event.setCancelled(true);
+                AdventureMessages.sendMiniMessage(player, "<red>You can't enter this claimed area.</red>");
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPlayerTeleport(org.bukkit.event.player.PlayerTeleportEvent event) {
+        org.bukkit.Location to = event.getTo();
+        if (to == null || to.getWorld() == null) return;
+
+        Player player = event.getPlayer();
+        if (player.isOp() || player.hasPermission("hyperfactions.admin")) return;
+
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getClaims() == null) return;
+
+        ChunkKey toKey = ChunkKey.ofBlock(to.getWorld().getName(), to.getX(), to.getZ());
+        PlatformPlayer hfPlayer = new BukkitPlatformPlayer(player);
+
+        try {
+            if (!hf.getClaims().can(hfPlayer, toKey, ClaimAction.TELEPORT)) {
+                event.setCancelled(true);
+                AdventureMessages.sendMiniMessage(player, "<red>You can't teleport into this claimed area.</red>");
+            }
+        } catch (Exception ignored) {
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Flag helpers
+    // ------------------------------------------------------------------
+
+    private static boolean flagDenied(Block block, me.lotusfx.hyperfactions.api.model.ClaimFlag flag) {
+        if (block == null) return false;
+        org.bukkit.World world = block.getWorld();
+        if (world == null) return false;
+        ChunkKey key = ChunkKey.ofBlock(world.getName(), block.getX(), block.getZ());
+        return flagDeniedAt(key, flag);
+    }
+
+    private static boolean flagDeniedAt(ChunkKey key, me.lotusfx.hyperfactions.api.model.ClaimFlag flag) {
+        HyperFactions hf = HyperFactionsProvider.getOrNull();
+        if (hf == null || hf.getClaims() == null || key == null || flag == null) return false;
+
+        java.util.Optional<me.lotusfx.hyperfactions.api.model.Claim> claimOpt = hf.getClaims().getClaim(key);
+        if (!claimOpt.isPresent()) return false; // wilderness not protected
+
+        me.lotusfx.hyperfactions.api.model.Claim claim = claimOpt.get();
+        me.lotusfx.hyperfactions.api.model.FlagState state = claim.getFlag(flag);
+        return !state.resolvesTo(true); // default protected in claimed areas
+    }
+
+    // ------------------------------------------------------------------
     // Helpers
     // ------------------------------------------------------------------
 
